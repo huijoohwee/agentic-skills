@@ -57,6 +57,20 @@ test('rejects a catalog whose skills field has the wrong shape', () => {
     error instanceof CatalogValidationError && error.issues.some(issue => issue.includes('skills')));
 });
 
+test('rejects skill files over the byte limit before loading their contents', () => {
+  const root = fixture();
+  writeFileSync(join(root, 'skills', 'demo', 'SKILL.md'), Buffer.alloc(8191, 0x61));
+  assert.throws(() => validateCatalog(root), error =>
+    error instanceof CatalogValidationError && error.issues.some(issue => issue.includes('8190-byte limit')));
+});
+
+test('rejects oversized catalogs before parsing their contents', () => {
+  const root = fixture();
+  writeFileSync(join(root, 'catalog', 'skills.json'), Buffer.alloc(256 * 1024 + 1, 0x20));
+  assert.throws(() => validateCatalog(root), error =>
+    error instanceof CatalogValidationError && error.issues.some(issue => issue.includes('262144-byte limit')));
+});
+
 test('requires every local reference to exist and rejects undeclared skill files', () => {
   const root = fixture({ extra: ['notes.md', 'local note\n'] });
   assert.equal(validateCatalog(root).skillCount, 1);

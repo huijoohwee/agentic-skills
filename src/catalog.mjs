@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { lstatSync, readFileSync, readdirSync } from 'node:fs';
+import { constants as FS, closeSync, fstatSync, lstatSync, openSync, readSync, readdirSync } from 'node:fs';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 
 export class CatalogValidationError extends Error {
@@ -14,6 +14,7 @@ const ID = /^[a-z][a-z0-9-]{0,62}$/u;
 const SHA256 = /^[a-f0-9]{64}$/u;
 const SCHEMA = 'agentic-skills/catalog/v1';
 const SKILL_BYTE_LIMIT = 8191;
+const CATALOG_BYTE_LIMIT = 256 * 1024;
 const LINE_LIMIT = 600;
 
 function digest(bytes) {
@@ -46,6 +47,60 @@ function regularFile(path, issues, label) {
   } catch {
     issues.push(`${label}: file is missing`);
     return false;
+  }
+}
+
+function sameFile(left, right) {
+  return left.dev === right.dev && left.ino === right.ino;
+}
+
+function sameSnapshot(left, right) {
+  return sameFile(left, right) && left.size === right.size
+    && left.mtimeNs === right.mtimeNs && left.ctimeNs === right.ctimeNs;
+}
+
+function readBoundedFile(path, limit, issues, label) {
+  let descriptor = null;
+  try {
+    const before = lstatSync(path, { bigint: true });
+    if (!before.isFile() || before.isSymbolicLink()) {
+      issues.push(`${label}: expected a regular file`);
+      return null;
+    }
+    if (before.size > BigInt(limit)) {
+      issues.push(`${label}: exceeds the ${limit}-byte limit`);
+      return null;
+    }
+    descriptor = openSync(path, FS.O_RDONLY | (FS.O_NOFOLLOW ?? 0));
+    const opened = fstatSync(descriptor, { bigint: true });
+    if (!opened.isFile() || !sameSnapshot(before, opened)) {
+      issues.push(`${label}: changed before reading`);
+      return null;
+    }
+    const buffer = Buffer.allocUnsafe(limit + 1);
+    let offset = 0;
+    while (offset < buffer.length) {
+      const count = readSync(descriptor, buffer, offset, buffer.length - offset, null);
+      if (count === 0) break;
+      offset += count;
+    }
+    const after = fstatSync(descriptor, { bigint: true });
+    const current = lstatSync(path, { bigint: true });
+    if (offset > limit || after.size > BigInt(limit)) {
+      issues.push(`${label}: exceeds the ${limit}-byte limit`);
+      return null;
+    }
+    if (!sameSnapshot(opened, after) || !sameSnapshot(after, current)
+        || BigInt(offset) !== after.size) {
+      issues.push(`${label}: changed while reading`);
+      return null;
+    }
+    return buffer.subarray(0, offset);
+  } catch (error) {
+    issues.push(`${label}: cannot read bounded file (${error.code ?? 'error'})`);
+    return null;
+  } finally {
+    if (descriptor !== null) closeSync(descriptor);
   }
 }
 
@@ -107,9 +162,11 @@ export function validateCatalog(root, catalogPath = 'catalog/skills.json') {
       || !regularFile(catalogFile, issues, 'catalog'))
     throw new CatalogValidationError(issues);
 
+  const catalogBytes = readBoundedFile(catalogFile, CATALOG_BYTE_LIMIT, issues, 'catalog');
+  if (!catalogBytes) throw new CatalogValidationError(issues);
   let catalog;
   try {
-    catalog = JSON.parse(readFileSync(catalogFile, 'utf8'));
+    catalog = JSON.parse(catalogBytes.toString('utf8'));
   } catch (error) {
     throw new CatalogValidationError([`catalog: invalid JSON (${error.message})`]);
   }
@@ -146,7 +203,8 @@ export function validateCatalog(root, catalogPath = 'catalog/skills.json') {
     const skillDirectory = skillFile ? resolve(repository, dirname(path)) : null;
     if (!skillFile || !regularDirectory(repository, skillDirectory, issues, `${id} skill directory`)
         || !regularFile(skillFile, issues, `${id} SKILL.md`)) continue;
-    const bytes = readFileSync(skillFile);
+    const bytes = readBoundedFile(skillFile, SKILL_BYTE_LIMIT - 1, issues, `${id} SKILL.md`);
+    if (!bytes) continue;
     const text = bytes.toString('utf8');
     if (bytes.length >= SKILL_BYTE_LIMIT) issues.push(`${id}: SKILL.md must stay below ${SKILL_BYTE_LIMIT} bytes`);
     if (bytes.length !== sizeBytes) issues.push(`${id}: catalog byte count does not match`);
