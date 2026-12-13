@@ -1,0 +1,19 @@
+{
+  "name": "agentic-skills",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portable, plain-text agent skills with exact source digests",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check-skills.mjs",
+    "test": "node --test",
+    "doctor": "agentic-os doctor",
+    "lane": "agentic-os start",
+    "land": "agentic-os land",
+    "end": "agentic-os release-common complete-adlc --apply"
+  },
+  "devDependencies": {
+    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/19a24817f273deaec874fed4bb9341259a125c23"
+  }
+}

@@ -15,7 +15,10 @@
       "version": "1"
     }
   },
-  "requiredChecks": [],
+  "requiredChecks": [
+    "check",
+    "test"
+  ],
   "capabilities": [
     "protected-integration:pull-request",
     "retain-all-cleanup"
@@ -32,5 +35,5 @@
     "worktreeProjection": "retain",
     "worktreeRegistration": "retain"
   },
-  "profileDigest": "10c1e0b935d70f60edeb41f21e689748ffde8e37e621ccb72687b2c82d0e72d6"
+  "profileDigest": "e6d99a09dd4fdae885cefa5138f9bc87a2f0c98a2747f6d64d0daa2f0230baac"
 }
