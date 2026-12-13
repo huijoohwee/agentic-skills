@@ -21,7 +21,7 @@
   ],
   "capabilities": [
     "protected-integration:pull-request",
-    "retain-all-cleanup"
+    "quarantine-worktree-cleanup-opt-in"
   ],
   "authority": {
     "runtime": "consumer",
@@ -32,8 +32,8 @@
     "remoteBranch": "retain",
     "remoteTrackingRef": "retain",
     "unreachableObjects": "retain",
-    "worktreeProjection": "retain",
-    "worktreeRegistration": "retain"
+    "worktreeProjection": "quarantine",
+    "worktreeRegistration": "quarantine"
   },
-  "profileDigest": "e6d99a09dd4fdae885cefa5138f9bc87a2f0c98a2747f6d64d0daa2f0230baac"
+  "profileDigest": "3c1d945e14647a3a8476f3119fbcc0c3ab13d3500bba92215ca13dbf4314d8f7"
 }
