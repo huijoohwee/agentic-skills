@@ -12,9 +12,12 @@
     "doctor": "agentic-os doctor",
     "lane": "agentic-os start",
     "land": "agentic-os land",
-    "end": "agentic-os release-common complete-adlc --apply"
+    "successor": "agentic-os successor",
+    "release:common": "agentic-os release-common",
+    "sync:canonical": "agentic-os canonical-sync",
+    "end": "agentic-os release-common complete-adlc --apply --timeout-ms=300000"
   },
   "devDependencies": {
-    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/19a24817f273deaec874fed4bb9341259a125c23"
+    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/58219cd1e52f62113138f06c24da827c24ed4f88"
   }
 }

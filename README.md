@@ -1,0 +1,42 @@
+# agentic-skills
+
+Portable, plain-text agent skills with stable identities and exact content digests. This repository
+owns shared skill instructions; it does not run agents or provide a hosted registry.
+
+## Boundaries
+
+- Skills contain reusable procedures and local references only.
+- Host repositories own discovery commands, `/`, `#`, and `@` syntax, loaders, tool permissions,
+  credentials, execution policy, and plugin manifests.
+- Product repositories own domain workflows, data, and product-specific tool bindings.
+- A skill is advisory. It cannot grant tools, credentials, writes, approvals, merge rights, or deploy
+  authority.
+
+The planned consumer portfolio includes `agentic-os`, `agentic-gateway`, `agentic-base`,
+`agentic-sheets`, `agentic-graph`, `agentic-geo`, `agentic-commerce-os`, and
+`agentic-trading-platform`. This list records intended reuse only; it is not evidence of consumer
+opt-in or integration.
+
+## Source contract
+
+`catalog/skills.json` is the canonical metadata index. Each entry binds a stable skill ID to its
+`SKILL.md`, byte count, and SHA-256 digest. Run `npm run check` to verify paths, size limits, front
+matter, declared references, and digests. Run `npm test` for catalog conformance cases.
+
+[`evals/code-review-cases.md`](./evals/code-review-cases.md) gives maintainers manual behavior cases.
+They do not measure model performance or establish an independent release review.
+
+Consumers pin an exact Git revision, copy or project only the declared files into local storage,
+verify the digest, and load them offline on demand. No network fetch is needed during invocation.
+This repository publishes no runtime package, command handler, marketplace, or service.
+
+## Initial skill
+
+`code-review` provides a one-pass, read-only review against an accepted plan and a process for
+verifying incoming feedback. Its findings are advisory. Repository policy and independent release
+review remain with each consumer.
+
+## License
+
+First-party content is MIT licensed; see [LICENSE](./LICENSE). Verify license compatibility before
+including third-party contributions or consuming the source in another repository.
