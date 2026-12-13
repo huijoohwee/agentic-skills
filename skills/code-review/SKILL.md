@@ -1,6 +1,6 @@
 ---
-name: code-review
-description: Review a bounded change against an accepted plan and report evidence-backed defects; verify incoming review feedback before changing code. Use when the user requests a read-only code review or asks to disposition review comments.
+name: "code-review"
+description: "Review a bounded change against an accepted plan and report evidence-backed defects; verify incoming review feedback before changing code. Use when the user requests a read-only code review or asks to disposition review comments."
 ---
 
 # Code Review

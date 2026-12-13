@@ -16,9 +16,17 @@ const SCHEMA = 'agentic-skills/catalog/v1';
 const SKILL_BYTE_LIMIT = 8191;
 const CATALOG_BYTE_LIMIT = 256 * 1024;
 const LINE_LIMIT = 600;
+const CATALOG_FIELDS = new Set(['schema', 'version', 'skills']);
+const SKILL_FIELDS = new Set(['id', 'description', 'path', 'sizeBytes', 'sha256', 'references']);
 
 function digest(bytes) {
   return createHash('sha256').update(bytes).digest('hex');
+}
+
+function rejectUnknownFields(value, allowed, label, issues) {
+  for (const field of Object.keys(value)) {
+    if (!allowed.has(field)) issues.push(`${label}: unsupported field ${field}`);
+  }
 }
 
 function safeRelativePath(root, path, issues, label) {
@@ -147,8 +155,28 @@ function frontmatter(text, entry, issues) {
     issues.push(`${entry.id}: SKILL.md must start with closed YAML front matter`);
     return;
   }
-  const name = /^name: ([^\n]+)$/mu.exec(match[1])?.[1];
-  const description = /^description: ([^\n]+)$/mu.exec(match[1])?.[1];
+  const lines = match[1].split('\n');
+  const nameLines = lines.filter(line => /^name\s*:/u.test(line));
+  const descriptionLines = lines.filter(line => /^description\s*:/u.test(line));
+  const quotedString = (line, key) => {
+    const prefix = `${key}: `;
+    if (!line.startsWith(prefix)) return null;
+    const source = line.slice(prefix.length);
+    try {
+      const value = JSON.parse(source);
+      return typeof value === 'string' && JSON.stringify(value) === source ? value : null;
+    } catch {
+      return null;
+    }
+  };
+  if (nameLines.length !== 1) issues.push(`${entry.id}: front matter must contain exactly one name field`);
+  if (descriptionLines.length !== 1)
+    issues.push(`${entry.id}: front matter must contain exactly one description field`);
+  if (lines.length !== 2 || nameLines.length !== 1 || descriptionLines.length !== 1
+      || !quotedString(nameLines[0] ?? '', 'name') || !quotedString(descriptionLines[0] ?? '', 'description'))
+    issues.push(`${entry.id}: front matter must contain only canonical JSON-quoted name and description fields`);
+  const name = nameLines.length === 1 ? quotedString(nameLines[0], 'name') : null;
+  const description = descriptionLines.length === 1 ? quotedString(descriptionLines[0], 'description') : null;
   if (name !== entry.id) issues.push(`${entry.id}: front matter name must match the catalog ID`);
   if (!description || description !== entry.description)
     issues.push(`${entry.id}: front matter description must match the catalog`);
@@ -170,6 +198,11 @@ export function validateCatalog(root, catalogPath = 'catalog/skills.json') {
   } catch (error) {
     throw new CatalogValidationError([`catalog: invalid JSON (${error.message})`]);
   }
+  const canonicalCatalog = Buffer.from(`${JSON.stringify(catalog, null, 2)}\n`, 'utf8');
+  if (!canonicalCatalog.equals(catalogBytes))
+    throw new CatalogValidationError(['catalog: use canonical JSON without duplicate object keys']);
+  if (catalog && typeof catalog === 'object' && !Array.isArray(catalog))
+    rejectUnknownFields(catalog, CATALOG_FIELDS, 'catalog', issues);
   if (!catalog || catalog.schema !== SCHEMA) issues.push(`catalog: schema must be ${SCHEMA}`);
   if (!/^\d+\.\d+\.\d+$/u.test(catalog?.version ?? ''))
     issues.push('catalog: version must be semantic version text');
@@ -179,10 +212,11 @@ export function validateCatalog(root, catalogPath = 'catalog/skills.json') {
   const seen = new Set();
   const entries = Array.isArray(catalog?.skills) ? catalog.skills : [];
   for (const entry of entries) {
-    if (!entry || typeof entry !== 'object') {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
       issues.push('catalog: skill entry must be an object');
       continue;
     }
+    rejectUnknownFields(entry, SKILL_FIELDS, 'catalog skill entry', issues);
     const { id, description, path, sizeBytes, sha256 } = entry;
     if (typeof id !== 'string' || !ID.test(id)) {
       issues.push('catalog: skill ID must be lowercase letters, digits, and hyphens');

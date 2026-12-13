@@ -19,10 +19,12 @@ opt-in or integration.
 
 ## Source contract
 
-`catalog/skills.json` is the canonical metadata index, capped at 256 KiB. Each entry binds a stable
-skill ID to its `SKILL.md`, byte count, and SHA-256 digest. Skills stay below 8 KiB and 600 lines.
-Run `npm run check` to verify paths, size limits, front matter, declared references, and digests.
-Run `npm test` for catalog conformance cases.
+`catalog/skills.json` is the canonical two-space JSON metadata index, capped at 256 KiB. Duplicate
+object keys, unknown fields, and noncanonical formatting are rejected. Each entry binds a stable
+skill ID to its `SKILL.md`, byte count, and SHA-256 digest. Skill front matter has exactly one
+JSON-quoted `name` and `description` field, avoiding YAML scalar inference across hosts. Skills stay
+below 8 KiB and 600 lines. `npm run check` verifies paths, size limits, front matter, declared
+references, and digests; `npm test` runs catalog conformance cases.
 
 [`evals/code-review-cases.md`](./evals/code-review-cases.md) gives maintainers manual behavior cases.
 They do not measure model performance or establish an independent release review.

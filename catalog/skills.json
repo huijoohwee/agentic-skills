@@ -6,8 +6,8 @@
       "id": "code-review",
       "description": "Review a bounded change against an accepted plan and report evidence-backed defects; verify incoming review feedback before changing code. Use when the user requests a read-only code review or asks to disposition review comments.",
       "path": "skills/code-review/SKILL.md",
-      "sizeBytes": 3813,
-      "sha256": "ab60c8e033abb02dcbc33e37e3cbce88c492d9f358304a5e01bed637508b8783"
+      "sizeBytes": 3817,
+      "sha256": "849c56ccaf628547b33ab3096d5e165bf097fae860f1e15db04d05a935dafdf7"
     }
   ]
 }
