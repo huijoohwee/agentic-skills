@@ -8,6 +8,7 @@
   "scripts": {
     "check": "node scripts/check-skills.mjs",
     "test": "node --test",
+    "setup": "agentic-os setup",
     "doctor": "agentic-os doctor",
     "lane": "agentic-os start",
     "land": "agentic-os land",
