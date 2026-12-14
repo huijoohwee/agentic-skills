@@ -37,3 +37,187 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
+
+  gateway-refresh:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [check, test]
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: agentic-skills-gateway-refresh
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: pin
+        name: Compare protected skills with Gateway pin
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          gateway_head="$(git ls-remote --heads https://github.com/huijoohwee/agentic-gateway.git refs/heads/main | awk 'NR == 1 {print $1}')"
+          [[ "$gateway_head" =~ ^[0-9a-f]{40}$ ]] || { echo '::error::Could not read Gateway main'; exit 1; }
+          owners="$RUNNER_TEMP/gateway-owners.json"
+          curl --fail --silent --show-error "https://raw.githubusercontent.com/huijoohwee/agentic-gateway/$gateway_head/references/owners.json" -o "$owners"
+          source_revision="$(git log --first-parent -1 --format=%H "$SOURCE_SHA" -- catalog/skills.json skills/)"
+          [[ "$source_revision" =~ ^[0-9a-f]{40}$ ]] || { echo '::error::No protected skills catalog revision found'; exit 1; }
+          pinned="$(jq -r '."agentic-skills".revision // empty' "$owners")"
+          if [[ -z "$pinned" ]]; then
+            refresh=true
+          elif [[ ! "$pinned" =~ ^[0-9a-f]{40}$ ]]; then
+            echo '::error::Gateway has an invalid agentic-skills revision pin'
+            exit 1
+          elif git merge-base --is-ancestor "$SOURCE_SHA" "$pinned"; then
+            refresh=false
+          elif ! git merge-base --is-ancestor "$pinned" "$SOURCE_SHA"; then
+            echo '::error::Gateway source pin is outside the protected Skills history; reconcile it manually'
+            exit 1
+          elif git diff --quiet "$pinned" "$SOURCE_SHA" -- catalog/skills.json skills/; then
+            refresh=false
+          else
+            refresh=true
+          fi
+          printf 'refresh=%s\nsource_revision=%s\n' "$refresh" "$source_revision" >> "$GITHUB_OUTPUT"
+          if [[ "$refresh" == true ]]; then
+            echo "Gateway skill refresh required for protected source $source_revision"
+          else
+            echo 'Gateway already represents the protected Skills catalog and skill files'
+          fi
+      - name: Require the Gateway-scoped refresh token
+        if: steps.pin.outputs.refresh == 'true'
+        env:
+          AGENTIC_GATEWAY_REFRESH_TOKEN: ${{ secrets.AGENTIC_GATEWAY_REFRESH_TOKEN }}
+        shell: bash
+        run: |
+          if [[ -z "$AGENTIC_GATEWAY_REFRESH_TOKEN" ]]; then
+            echo '::error title=Missing refresh credential::Add AGENTIC_GATEWAY_REFRESH_TOKEN, scoped to huijoohwee/agentic-gateway with Contents: write and Pull requests: write.'
+            exit 1
+          fi
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        if: steps.pin.outputs.refresh == 'true'
+        with:
+          repository: huijoohwee/agentic-gateway
+          ref: main
+          path: gateway
+          token: ${{ secrets.AGENTIC_GATEWAY_REFRESH_TOKEN }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        if: steps.pin.outputs.refresh == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: gateway/package-lock.json
+      - id: prepare
+        name: Prepare the Gateway refresh branch
+        if: steps.pin.outputs.refresh == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.AGENTIC_GATEWAY_REFRESH_TOKEN }}
+          SKILL_SOURCE_REVISION: ${{ steps.pin.outputs.source_revision }}
+        working-directory: gateway
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch="automation/agentic-skills-${SKILL_SOURCE_REVISION:0:12}"
+          existing="$(gh pr list --repo huijoohwee/agentic-gateway --head "huijoohwee:$branch" --state all --json number,state,url --jq '.[0] // empty')"
+          if [[ -n "$existing" ]]; then
+            state="$(jq -r '.state' <<< "$existing")"
+            url="$(jq -r '.url' <<< "$existing")"
+            if [[ "$state" == OPEN || "$state" == MERGED ]]; then
+              echo "Gateway refresh already has a $state PR: $url"
+              echo 'skip=true' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "::error::Gateway refresh PR was closed without merge: $url"
+            exit 1
+          fi
+          echo 'skip=false' >> "$GITHUB_OUTPUT"
+          git fetch origin main
+          if git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null 2>&1; then
+            git fetch origin "$branch"
+            prior_message="$(git show -s --format=%B FETCH_HEAD)"
+            if ! grep -Fq "Source-Revision: $SKILL_SOURCE_REVISION" <<< "$prior_message"; then
+              echo "::error::Existing Gateway refresh branch has no matching source revision"
+              exit 1
+            fi
+            git switch --force-create "$branch" FETCH_HEAD
+            git merge --no-edit origin/main
+          else
+            git switch --create "$branch" origin/main
+          fi
+      - name: Install only the Gateway validation environment
+        if: steps.pin.outputs.refresh == 'true' && steps.prepare.outputs.skip != 'true'
+        run: npm ci --ignore-scripts --no-audit --no-fund --omit=optional
+        working-directory: gateway
+      - name: Refresh and validate Gateway reference projections
+        if: steps.pin.outputs.refresh == 'true' && steps.prepare.outputs.skip != 'true'
+        env:
+          SKILL_SOURCE_REVISION: ${{ steps.pin.outputs.source_revision }}
+        working-directory: gateway
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/refresh-agentic-skills.mjs --source-repo "$GITHUB_WORKSPACE" --revision "$SKILL_SOURCE_REVISION"
+          owners="$RUNNER_TEMP/reference-owners"
+          mkdir -p "$owners"
+          mapfile -t repositories < <(jq -r 'keys[]' references/owners.json)
+          for owner in "${repositories[@]}"; do
+            [[ "$owner" =~ ^[a-z0-9]+([.-][a-z0-9]+)*$ ]]
+            repo="$owners/$owner"
+            pin="$(jq -er --arg owner "$owner" '.[$owner].revision' references/owners.json)"
+            [[ "$pin" =~ ^[0-9a-f]{40}$ ]]
+            git init -q "$repo"
+            git -C "$repo" remote add origin "https://github.com/huijoohwee/$owner.git"
+            git -C "$repo" fetch -q --no-tags --depth=1 --filter=blob:none origin "$pin"
+            jq -r --arg owner "$owner" '.[$owner].entries[].path | "/" + .' references/owners.json |
+              git -C "$repo" sparse-checkout set --no-cone --stdin
+            git -C "$repo" checkout -q --detach FETCH_HEAD
+          done
+          GIT_NO_LAZY_FETCH=1 npm run references:build -- --owners "$owners"
+          GIT_NO_LAZY_FETCH=1 npm run references:check -- --owners "$owners"
+      - name: Publish a Gateway refresh pull request
+        if: steps.pin.outputs.refresh == 'true' && steps.prepare.outputs.skip != 'true'
+        env:
+          AGENTIC_GATEWAY_REFRESH_TOKEN: ${{ secrets.AGENTIC_GATEWAY_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ secrets.AGENTIC_GATEWAY_REFRESH_TOKEN }}
+          SKILL_SOURCE_REVISION: ${{ steps.pin.outputs.source_revision }}
+        working-directory: gateway
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch="automation/agentic-skills-${SKILL_SOURCE_REVISION:0:12}"
+          git add references/owners.json references/index.json references/pin.json references/browse.json references/README.md
+          if git diff --cached --quiet; then
+            echo 'Gateway references already match this protected Skills revision'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: refresh portable skill references' -m "Source-Revision: $SKILL_SOURCE_REVISION"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0='http.https://github.com/.extraheader'
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$AGENTIC_GATEWAY_REFRESH_TOKEN" | base64 -w0)"
+          git push --set-upstream origin "$branch"
+          unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+          body="$RUNNER_TEMP/agentic-gateway-refresh-pr.md"
+          {
+            printf 'Refreshes Gateway portable skill references at source revision `%s` and rebuilds generated projections from pinned Git objects.\n\n' "$SKILL_SOURCE_REVISION"
+            cat <<'EOF'
+          This PR is source-only. Existing Gateway checks and review gates apply; it does not merge or deploy itself.
+          EOF
+          } > "$body"
+          existing="$(gh pr list --repo huijoohwee/agentic-gateway --head "huijoohwee:$branch" --state all --json number,state,url --jq '.[0] // empty')"
+          if [[ -n "$existing" ]]; then
+            state="$(jq -r '.state' <<< "$existing")"
+            if [[ "$state" == OPEN || "$state" == MERGED ]]; then
+              echo "Gateway refresh PR already exists: $(jq -r '.url' <<< "$existing")"
+              exit 0
+            fi
+            echo "::error::Gateway refresh PR was closed without merge: $(jq -r '.url' <<< "$existing")"
+            exit 1
+          fi
+          gh pr create --repo huijoohwee/agentic-gateway --base main --head "$branch" \
+            --title "chore: refresh portable skills ($SKILL_SOURCE_REVISION)" --body-file "$body"
