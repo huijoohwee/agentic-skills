@@ -45,8 +45,10 @@ merge or deploy. The job fails clearly when its credential is missing; add the
 ## Initial skill
 
 `code-review` provides a one-pass, read-only review against an accepted plan and a process for
-verifying incoming feedback. Its findings are advisory. Repository policy and independent release
-review remain with each consumer.
+verifying incoming feedback. Host adapters own independent-review dispatch and may use the shared
+procedure for a user-authorized local fallback. A local fallback is advisory and cannot satisfy an
+independent-review gate. Security-focused adapters can reuse the same input binding, read-only limits,
+and evidence rules without adding a runtime dependency.
 
 ## License
 
