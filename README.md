@@ -42,6 +42,17 @@ merge or deploy. The job fails clearly when its credential is missing; add the
 `AGENTIC_GATEWAY_REFRESH_TOKEN` repository secret as a fine-grained token scoped only to
 `huijoohwee/agentic-gateway` with `Contents: write` and `Pull requests: write` permissions.
 
+## Portable PRD skill family
+
+The `build-prd-*` skills share a core procedure and provide focused product, hackathon,
+platform/API, and agent/LLM profiles. Load `build-prd-core` with only the profile needed for the
+current plan. Profiles add domain criteria and do not duplicate the core. Host repositories own
+profile discovery and invocation; this catalog does not imply a consumer pin, automatic loading, or
+integration.
+
+[`evals/build-prd-cases.md`](./evals/build-prd-cases.md) provides manual behavior cases. They do not
+measure model quality, user demand, or release readiness.
+
 ## Initial skill
 
 `code-review` provides a one-pass, read-only review against an accepted plan and a process for
