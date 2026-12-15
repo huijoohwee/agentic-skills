@@ -33,6 +33,15 @@ Consumers pin an exact Git revision, copy or project only the declared files int
 verify the digest, and load them offline on demand. No network fetch is needed during invocation.
 This repository publishes no runtime package, command handler, marketplace, or service.
 
+## Gateway refresh
+
+After `check` and `test` pass on a push to protected `main`, the refresh job compares the protected
+catalog and skill files with the revision pinned by Gateway. When they differ, it rebuilds Gateway's
+reference projections and opens a reviewable Gateway PR containing every catalog skill. It does not
+merge or deploy. The job fails clearly when its credential is missing; add the
+`AGENTIC_GATEWAY_REFRESH_TOKEN` repository secret as a fine-grained token scoped only to
+`huijoohwee/agentic-gateway` with `Contents: write` and `Pull requests: write` permissions.
+
 ## Initial skill
 
 `code-review` provides a one-pass, read-only review against an accepted plan and a process for
