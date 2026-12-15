@@ -287,6 +287,11 @@ jobs:
             -c core.hooksPath=/dev/null \
             -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
             push "$repository" "HEAD:refs/heads/$branch"
+          published_head="$(git ls-remote "$repository" "refs/heads/$branch" | awk 'NR == 1 {print $1}')"
+          if [[ "$published_head" != "$EXPECTED_TARGET_HEAD" ]]; then
+            echo '::error::Gateway refresh branch does not match the prepared publication head'
+            exit 1
+          fi
           body="$RUNNER_TEMP/agentic-gateway-refresh-pr.md"
           {
             printf 'Refreshes Gateway portable skill references at source revision `%s` and rebuilds generated projections from pinned Git objects.\n\n' "$SKILL_SOURCE_REVISION"
@@ -296,9 +301,10 @@ jobs:
             printf '\nSource-Revision: %s\n' "$SKILL_SOURCE_REVISION"
           } > "$body"
           if [[ -n "$EXPECTED_PR_NUMBER" ]]; then
-            refreshed_pr="$(gh pr view "$EXPECTED_PR_NUMBER" --repo huijoohwee/agentic-gateway --json number,state,url,headRefOid,headRefName,baseRefName,body)"
+            refreshed_pr="$(gh pr view "$EXPECTED_PR_NUMBER" --repo huijoohwee/agentic-gateway --json number,state,url,headRefOid,headRefName,headRepositoryOwner,baseRefName,body)"
             pr_body="$(jq -r '.body // empty' <<< "$refreshed_pr")"
             if [[ "$(jq -r '.state' <<< "$refreshed_pr")" != OPEN \
+              || "$(jq -r '.headRepositoryOwner.login // empty' <<< "$refreshed_pr")" != huijoohwee \
               || "$(jq -r '.headRefName' <<< "$refreshed_pr")" != "$branch" \
               || "$(jq -r '.baseRefName' <<< "$refreshed_pr")" != main \
               || "$(jq -r '.headRefOid' <<< "$refreshed_pr")" != "$EXPECTED_TARGET_HEAD" \
@@ -309,5 +315,20 @@ jobs:
             echo "Updated Gateway refresh PR: $(jq -r '.url' <<< "$refreshed_pr")"
             exit 0
           fi
-          gh pr create --repo huijoohwee/agentic-gateway --base main --head "$branch" \
-            --title "chore: refresh portable skills ($SKILL_SOURCE_REVISION)" --body-file "$body"
+          created_url="$(gh pr create --repo huijoohwee/agentic-gateway --base main --head "$branch" \
+            --title "chore: refresh portable skills ($SKILL_SOURCE_REVISION)" --body-file "$body")"
+          created_pr="$(gh pr view "$created_url" --repo huijoohwee/agentic-gateway \
+            --json number,state,url,headRefOid,headRefName,headRepositoryOwner,baseRefName,body)"
+          created_body="$(jq -r '.body // empty' <<< "$created_pr")"
+          published_head="$(git ls-remote "$repository" "refs/heads/$branch" | awk 'NR == 1 {print $1}')"
+          if [[ "$published_head" != "$EXPECTED_TARGET_HEAD" \
+            || "$(jq -r '.state' <<< "$created_pr")" != OPEN \
+            || "$(jq -r '.headRepositoryOwner.login // empty' <<< "$created_pr")" != huijoohwee \
+            || "$(jq -r '.headRefName' <<< "$created_pr")" != "$branch" \
+            || "$(jq -r '.baseRefName' <<< "$created_pr")" != main \
+            || "$(jq -r '.headRefOid' <<< "$created_pr")" != "$EXPECTED_TARGET_HEAD" \
+            || "$(grep -Fxc "Source-Revision: $SKILL_SOURCE_REVISION" <<< "$created_body")" != 1 ]]; then
+            echo '::error::Created Gateway refresh PR is not bound to the exact published source head'
+            exit 1
+          fi
+          echo "Created Gateway refresh PR: $(jq -r '.url' <<< "$created_pr")"
