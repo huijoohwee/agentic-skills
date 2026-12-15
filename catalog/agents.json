@@ -1,0 +1,16 @@
+{
+  "schema": "agentic-skills/agents/v1",
+  "version": "0.1.0",
+  "agents": [
+    {
+      "id": "code-reviewer",
+      "description": "Review an exact, bounded change read-only against an accepted plan and the shared code-review procedure.",
+      "path": "agents/code-reviewer/AGENT.md",
+      "sizeBytes": 1114,
+      "sha256": "996b0f0a72797458a687de849e99a658543eb1aead34c6fe4c231997153d0719",
+      "skills": [
+        "code-review"
+      ]
+    }
+  ]
+}

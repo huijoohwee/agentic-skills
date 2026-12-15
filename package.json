@@ -2,11 +2,11 @@
   "name": "agentic-skills",
   "version": "0.1.0",
   "private": true,
-  "description": "Portable, plain-text agent skills with exact source digests",
+  "description": "Portable, plain-text skills and role definitions with exact source digests",
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "check": "node scripts/check-skills.mjs",
+    "check": "node scripts/check-skills.mjs && node scripts/check-agents.mjs",
     "test": "node --test",
     "setup": "agentic-os setup",
     "doctor": "agentic-os doctor",
