@@ -3,6 +3,41 @@
   "version": "0.1.0",
   "skills": [
     {
+      "id": "build-prd-agentic",
+      "description": "Add model, tool, evaluation, privacy, and red-team criteria to an agent or LLM application PRD. Use with build-prd-core.",
+      "path": "skills/build-prd-agentic/SKILL.md",
+      "sizeBytes": 1417,
+      "sha256": "6776d5041fb02c9914b1ec935dcd324d73d90fa7e313891b797964bb08e4245f"
+    },
+    {
+      "id": "build-prd-core",
+      "description": "Create or revise evidence-grounded PRD/TAD/ADR/MVP/GTM plans with explicit owners, acceptance criteria, bounded scope, and unresolved decisions. Pair with one focused build-prd profile when useful.",
+      "path": "skills/build-prd-core/SKILL.md",
+      "sizeBytes": 3399,
+      "sha256": "6c82ff458e30cdd235a4b18cd03d742daad9cba8aad5edd8ba0f5e76b1261aa1"
+    },
+    {
+      "id": "build-prd-hackathon",
+      "description": "Add event eligibility, rubric, deadline, demo, and submission constraints to a hackathon project plan. Use with build-prd-core.",
+      "path": "skills/build-prd-hackathon/SKILL.md",
+      "sizeBytes": 1278,
+      "sha256": "631f51d9586a348e98c3710570d49393afe3cbd6550ea72195d994c2d8905dad"
+    },
+    {
+      "id": "build-prd-platform",
+      "description": "Add API, integration, compatibility, and operator requirements to a platform or developer-product PRD. Use with build-prd-core.",
+      "path": "skills/build-prd-platform/SKILL.md",
+      "sizeBytes": 1110,
+      "sha256": "071b01367466ae004ffa4096750d47e814e78fd7253a3d3b9645e3ede090136d"
+    },
+    {
+      "id": "build-prd-product",
+      "description": "Add product discovery, buyer value, MVP, and adoption criteria to a PRD. Use with build-prd-core for a general product, application, or service.",
+      "path": "skills/build-prd-product/SKILL.md",
+      "sizeBytes": 1239,
+      "sha256": "ad928ec5eb745a0dcf830b825e7cb070fa7d911231482eafdba0a8cd5e265494"
+    },
+    {
       "id": "code-review",
       "description": "Review a bounded change against an accepted plan; report evidence-backed defects and verify feedback. Use for read-only review or review-comment disposition.",
       "path": "skills/code-review/SKILL.md",
