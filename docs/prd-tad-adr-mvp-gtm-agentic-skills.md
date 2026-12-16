@@ -183,5 +183,5 @@ corresponding lifecycle plan is
 were `agentic-skills@1a5d559025ec909f16d62cbe486be3fca9339ba5` and
 `agentic-os@e3d9ea02b7c3c40f9905b57db493fcd30751c9d2`; candidate changes remain subject to exact
 protected checks and owner approval. The current protected push workflow uses `gateway-refresh` for
-automatic projection evidence. The planning authoring source is
-`huijoohwee.github.io/guidelines/prd-tad-adr-mvp-gtm-guidelines.md`@3.5.5.
+automatic projection evidence. This record follows the task-specified planning guideline at v3.5.5;
+its Gateway catalog identity is `guideline/prd-tad-adr-mvp-gtm`.
