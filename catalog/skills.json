@@ -3,6 +3,13 @@
   "version": "0.1.0",
   "skills": [
     {
+      "id": "adlc-closeout",
+      "description": "Close a protected source change with its PRD, shared-skill disposition, exact checks, and automatic Skills refresh evidence.",
+      "path": "skills/adlc-closeout/SKILL.md",
+      "sizeBytes": 2393,
+      "sha256": "fcde44ed77d416bc559b711d4a902f0da9759035f5c7986b3d6bf65152b8200d"
+    },
+    {
       "id": "build-prd-agentic",
       "description": "Add model, tool, evaluation, privacy, and red-team criteria to an agent or LLM application PRD. Use with build-prd-core.",
       "path": "skills/build-prd-agentic/SKILL.md",
