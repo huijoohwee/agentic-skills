@@ -1,16 +1,18 @@
 # agentic-skills
 
-Portable, plain-text agent skills with stable identities and exact content digests. This repository
-owns shared skill instructions; it does not run agents or provide a hosted registry.
+Portable, plain-text skills and provider-neutral agent role definitions with stable identities and
+exact content digests. This repository owns shared source text; it does not run agents or provide a
+hosted registry.
 
 ## Boundaries
 
 - Skills contain reusable procedures and local references only.
+- Agent definitions contain reusable role, input, evidence, and output guidance only.
 - Host repositories own discovery commands, `/`, `#`, and `@` syntax, loaders, tool permissions,
   credentials, execution policy, and plugin manifests.
 - Product repositories own domain workflows, data, and product-specific tool bindings.
-- A skill is advisory. It cannot grant tools, credentials, writes, approvals, merge rights, or deploy
-  authority.
+- Skills and agent definitions are advisory. They cannot grant tools, credentials, writes,
+  approvals, merge rights, or deploy authority.
 
 The planned consumer portfolio includes `agentic-os`, `agentic-gateway`, `agentic-base`,
 `agentic-sheets`, `agentic-graph`, `agentic-geo`, `agentic-commerce-os`, and
@@ -26,6 +28,19 @@ JSON-quoted `name` and `description` field, avoiding YAML scalar inference acros
 below 8 KiB and 600 lines. `npm run check` verifies paths, size limits, front matter, declared
 references, and digests; `npm test` runs catalog conformance cases.
 
+## Portable agent definitions
+
+`agents/<id>/AGENT.md` contains plain Markdown role guidance. `catalog/agents.json` binds each stable
+ID, matching description, exact path, byte count, SHA-256 digest, and referenced skill IDs. The
+validator rejects duplicate JSON keys and IDs, unknown fields or skills, unsafe paths, symlinks,
+unexpected files, and content drift. Definitions stay below 8 KiB and 600 lines; the catalog stays
+below 256 KiB. Consumers may project the metadata and files or load them offline on demand.
+
+The initial `code-reviewer` role references the existing `code-review` skill instead of copying its
+procedure. It is read-only and does not choose a reviewer backend. A host reports the actual reviewer
+identity and whether its own independence policy was met; loading a role or making an in-process pass
+does not create independent review.
+
 [`evals/code-review-cases.md`](./evals/code-review-cases.md) gives maintainers manual behavior cases.
 They do not measure model performance or establish an independent release review.
 
@@ -36,9 +51,9 @@ This repository publishes no runtime package, command handler, marketplace, or s
 ## Gateway refresh
 
 After `check` and `test` pass on a push to protected `main`, the refresh job compares the protected
-catalog and skill files with the revision pinned by Gateway. When they differ, it rebuilds Gateway's
-reference projections and opens a reviewable Gateway PR containing every catalog skill. It does not
-merge or deploy. The job fails clearly when its credential is missing; add the
+skill and agent catalogs and files with the revision pinned by Gateway. When they differ, it rebuilds
+Gateway's reference projections and opens a reviewable Gateway PR containing every catalog skill
+and agent definition. It does not merge or deploy. The job fails clearly when its credential is missing; add the
 `AGENTIC_GATEWAY_REFRESH_TOKEN` repository secret as a fine-grained token scoped only to
 `huijoohwee/agentic-gateway` with `Contents: write` and `Pull requests: write` permissions.
 

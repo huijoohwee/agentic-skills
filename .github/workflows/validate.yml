@@ -51,7 +51,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - id: pin
-        name: Compare protected skills with Gateway pin
+        name: Compare protected portable catalogs with Gateway pin
         shell: bash
         env:
           SOURCE_SHA: ${{ github.sha }}
@@ -62,8 +62,8 @@ jobs:
           [[ "$gateway_head" =~ ^[0-9a-f]{40}$ ]] || { echo '::error::Could not read Gateway main'; exit 1; }
           owners="$RUNNER_TEMP/gateway-owners.json"
           curl --fail --silent --show-error "https://raw.githubusercontent.com/huijoohwee/agentic-gateway/$gateway_head/references/owners.json" -o "$owners"
-          source_revision="$(git log --first-parent -1 --format=%H "$SOURCE_SHA" -- catalog/skills.json skills/)"
-          [[ "$source_revision" =~ ^[0-9a-f]{40}$ ]] || { echo '::error::No protected skills catalog revision found'; exit 1; }
+          source_revision="$(git log --first-parent -1 --format=%H "$SOURCE_SHA" -- catalog/skills.json skills/ catalog/agents.json agents/)"
+          [[ "$source_revision" =~ ^[0-9a-f]{40}$ ]] || { echo '::error::No protected portable catalog revision found'; exit 1; }
           pinned="$(jq -r '."agentic-skills".revision // empty' "$owners")"
           if [[ -z "$pinned" ]]; then
             refresh=true
@@ -75,16 +75,16 @@ jobs:
           elif ! git merge-base --is-ancestor "$pinned" "$SOURCE_SHA"; then
             echo '::error::Gateway source pin is outside the protected Skills history; reconcile it manually'
             exit 1
-          elif git diff --quiet "$pinned" "$SOURCE_SHA" -- catalog/skills.json skills/; then
+          elif git diff --quiet "$pinned" "$SOURCE_SHA" -- catalog/skills.json skills/ catalog/agents.json agents/; then
             refresh=false
           else
             refresh=true
           fi
           printf 'refresh=%s\ngateway_head=%s\nsource_revision=%s\n' "$refresh" "$gateway_head" "$source_revision" >> "$GITHUB_OUTPUT"
           if [[ "$refresh" == true ]]; then
-            echo "Gateway skill refresh required for protected source $source_revision"
+            echo "Gateway portable catalog refresh required for protected source $source_revision"
           else
-            echo 'Gateway already represents the protected Skills catalog and skill files'
+            echo 'Gateway already represents the protected portable catalogs and files'
           fi
       - name: Require the Gateway-scoped refresh token
         if: steps.pin.outputs.refresh == 'true'
@@ -252,7 +252,7 @@ jobs:
             git -C "$publish" -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
               -c core.hooksPath=/dev/null commit --allow-empty \
-              -m 'chore: refresh portable skill references' -m "Source-Revision: $SKILL_SOURCE_REVISION"
+              -m 'chore: refresh portable references' -m "Source-Revision: $SKILL_SOURCE_REVISION"
           fi
           target_head="$(git -C "$publish" rev-parse HEAD)"
           [[ "$target_head" =~ ^[0-9a-f]{40}$ ]]
