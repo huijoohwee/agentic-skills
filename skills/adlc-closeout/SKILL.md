@@ -28,8 +28,9 @@ permission, approval, merge, cleanup, pin, or deployment authority.
 
 1. Run the owning repository's required checks against the exact candidate head. Review and merge only
    under its protected release workflow and exact-head authority.
-2. After a Skills source change reaches protected agentic-skills/main, wait for that exact push run
-   to pass check, test, and gateway-refresh. Recheck that main still names the same SHA.
+2. For `updated`, after the named Skills source change reaches protected main, wait for that exact
+   push run to pass check, test, and gateway-refresh. Recheck that main still names the same SHA.
+   For `no-change`, record the disposition and skip Skills and Gateway provider checks.
 3. A successful no-op refresh is valid when Gateway already represents the protected Skills source.
    When the source differs, verify the workflow's Gateway PR names that source revision and leave
    review and merge to Gateway's release workflow.
