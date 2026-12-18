@@ -122,7 +122,7 @@ jobs:
         run: |
           set -euo pipefail
           branch="automation/agentic-skills-${SKILL_SOURCE_REVISION:0:12}"
-          prs="$(gh pr list --repo huijoohwee/agentic-gateway --head "huijoohwee:$branch" --state all --limit 2 --json number,state,url,headRefOid,headRefName,baseRefName,headRepositoryOwner,body)"
+          prs="$(gh pr list --repo huijoohwee/agentic-gateway --head "$branch" --state all --limit 2 --json number,state,url,headRefOid,headRefName,baseRefName,headRepositoryOwner,body)"
           if (( $(jq 'length' <<< "$prs") > 1 )); then
             echo '::error::Multiple Gateway refresh PRs use the deterministic branch'
             exit 1
