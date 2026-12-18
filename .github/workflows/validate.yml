@@ -238,7 +238,9 @@ jobs:
             fetched_head="$(git -C "$publish" rev-parse FETCH_HEAD)"
             [[ "$fetched_head" == "$EXPECTED_BRANCH_HEAD" ]] || { echo '::error::Gateway refresh branch moved after validation'; exit 1; }
             git -C "$publish" -c core.hooksPath=/dev/null switch --detach "$fetched_head"
-            git -C "$publish" -c core.hooksPath=/dev/null merge --no-edit "$GATEWAY_MAIN_SHA"
+            git -C "$publish" -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              -c core.hooksPath=/dev/null merge --no-edit "$GATEWAY_MAIN_SHA"
             baseline="$EXPECTED_BRANCH_HEAD"
           fi
           for path in references/owners.json references/index.json references/pin.json references/browse.json references/README.md; do
