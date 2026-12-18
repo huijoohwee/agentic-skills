@@ -47,7 +47,7 @@ credentials, network access, or authority. The source PR and required checks sti
 protected integration; the generated Skills projection refresh is required for this reusable skill
 change, while Gateway review, merge, and deployment remain separate.
 
-Shared-skill disposition: updated — `skills/lifecycle/SKILL.md` gives local and hosted work one canonical END entry point while retaining exact evidence and separate deployment.
+Shared-skill disposition: updated — skills/lifecycle/SKILL.md gives local and hosted work one canonical END entry point while retaining exact evidence and separate deployment.
 
 | Pain-point field | Record |
 |---|---|
