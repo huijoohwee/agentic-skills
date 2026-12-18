@@ -1,9 +1,9 @@
 ---
 title: "Protected source closeout and shared skill refresh"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.3.1"
-revision: "0.3.1"
-date: "2026-12-16"
+version: "0.3.2"
+revision: "0.3.2"
+date: "2026-12-18"
 lang: "en"
 frontmatter_contract: "required"
 continuity_id: "AGENTIC-SKILLS-ADLC-CLOSEOUT-001"
@@ -14,11 +14,11 @@ local_rung: "spec-complete"
 delivered_rung: "undocumented"
 load_policy: "on-demand"
 assumption_ids: ["A01", "A02", "A03"]
-prd_revision: "0.3.1"
-tad_revision: "0.3.1"
-adr_revision: "0.3.1"
-mvp_revision: "0.3.1"
-gtm_revision: "0.3.1"
+prd_revision: "0.3.2"
+tad_revision: "0.3.2"
+adr_revision: "0.3.2"
+mvp_revision: "0.3.2"
+gtm_revision: "0.3.2"
 ---
 
 # Protected source closeout and shared skill refresh
@@ -40,12 +40,14 @@ protected workflow. Measure both from END invocation.
 
 ### Current candidate scope
 
-This source increment adds a portable agent definition, catalog metadata, a native catalog loader,
-validation, and contract tests. It changes no reusable `skills/*/SKILL.md` instruction. The source
-PR and its required checks still need review and protected integration; a generated Skills
-projection refresh is conditional on a reusable skill change and is not required for this increment.
+This source increment adds `skills/lifecycle/SKILL.md` and its exact-byte catalog entry. The portable
+procedure covers scoped lane opening, local checks, PR publication, exact review and check gates,
+protected integration, canonical sync, and recoverable cleanup. It carries no executable scripts,
+credentials, network access, or authority. The source PR and required checks still need review and
+protected integration; the generated Skills projection refresh is required for this reusable skill
+change, while Gateway review, merge, and deployment remain separate.
 
-Shared-skill disposition: no-change — this candidate changes portable agent definitions and no reusable skill instruction.
+Shared-skill disposition: updated — `skills/lifecycle/SKILL.md` gives local and hosted work one canonical END entry point while retaining exact evidence and separate deployment.
 
 | Pain-point field | Record |
 |---|---|
@@ -158,37 +160,38 @@ revert is protected and checked. No secret value or new permission is part of th
 ## C01–C16 coverage
 
 Counts: 16/16 dispositioned; 10/12 applicable covered; 2 deferred; 4 not applicable. Source revision
-is continuity `AGENTIC-SKILLS-ADLC-CLOSEOUT-001@0.3.1`; protected proof remains pending until its
+is continuity `AGENTIC-SKILLS-ADLC-CLOSEOUT-001@0.3.2`; protected proof remains pending until its
 exact push workflow succeeds.
 
 | ID | Disposition | Source / revision | Owner | Evidence or explicit gap | Next check |
 |---|---|---|---|---|---|
-| C01 Purpose, user, pain | covered | PRD@0.3.1 | Skill product owner | Missing disposition and excess wait; impact unmeasured. | Measure next 10 closeouts. |
-| C02 Market and timing | not-applicable | GTM@0.3.1 | Skill product owner | Internal workflow only; reviewed 2026-12-16. | Revisit for external offer. |
-| C03 Offer and alternatives | covered | PRD/GTM@0.3.1 | Skill product owner | Manual instructions are the alternative; no paid offer. | Revisit on buyer evidence. |
-| C04 Product and experience | covered | PRD@0.3.1 | Skill maintainer | Portable text; offline prep; no mobile UI claim. | Check host discovery. |
-| C05 Architecture and data | covered | TAD@0.3.1 | Skill maintainer | Plain text and catalog; no runtime storage. | Validate source package. |
-| C06 Quality, security, and AI | covered | TAD/MVP@0.3.1 | Skill maintainer | No secret, model call, or external dependency. | Run source check and tests. |
-| C07 Decisions and tradeoffs | covered | ADR@0.3.1 | Skill maintainer | Conditional refresh chosen; alternatives recorded. | Revisit on workflow change. |
-| C08 Smallest validated slice | covered | MVP@0.3.1 | Skill maintainer | Source check/test; protected proof pending. | Verify exact push run. |
-| C09 Acquisition through retention | deferred | GTM@0.3.1 | Skill product owner | No outside-user or repeat-use evidence. | Revisit after external pilot. |
-| C10 Business operations | covered | TAD/GTM@0.3.1 | Skill maintainer | Existing catalog and workflow own operations. | Review first protected use. |
-| C11 Organization and obligations | not-applicable | TAD@0.3.1 | Skill owner | No new entity, hiring, or external data; reviewed 2026-12-16. | Revisit before public service. |
-| C12 Financial viability | covered | GTM@0.3.1 | Skill product owner | No paid runtime; provider cost remains unknown. | Verify $0 capacity per effect. |
-| C13 Capital and milestones | not-applicable | GTM@0.3.1 | Skill owner | No funding ask; reviewed 2026-12-16. | Revisit if monetized. |
-| C14 ADLC execution | covered | TAD/MVP@0.3.1 | Skill maintainer | Exact source checks and separate release receipts. | Verify protected refresh. |
-| C15 Audience projections | not-applicable | GTM@0.3.1 | Skill owner | No external deck, plan, or model; reviewed 2026-12-16. | Revisit before audience handoff. |
-| C16 Learning and next increment | deferred | GTM@0.3.1 | Skill product owner | Ten-use learning sample not collected. | Review after 10 closeouts. |
+| C01 Purpose, user, pain | covered | PRD@0.3.2 | Skill product owner | Missing disposition and excess wait; impact unmeasured. | Measure next 10 closeouts. |
+| C02 Market and timing | not-applicable | GTM@0.3.2 | Skill product owner | Internal workflow only; reviewed 2026-12-18. | Revisit for external offer. |
+| C03 Offer and alternatives | covered | PRD/GTM@0.3.2 | Skill product owner | Manual instructions are the alternative; no paid offer. | Revisit on buyer evidence. |
+| C04 Product and experience | covered | PRD@0.3.2 | Skill maintainer | Portable text; offline prep; no mobile UI claim. | Check host discovery. |
+| C05 Architecture and data | covered | TAD@0.3.2 | Skill maintainer | Plain text and catalog; no runtime storage. | Validate source package. |
+| C06 Quality, security, and AI | covered | TAD/MVP@0.3.2 | Skill maintainer | No secret, model call, or external dependency. | Run source check and tests. |
+| C07 Decisions and tradeoffs | covered | ADR@0.3.2 | Skill maintainer | Conditional refresh chosen; alternatives recorded. | Revisit on workflow change. |
+| C08 Smallest validated slice | covered | MVP@0.3.2 | Skill maintainer | Source check/test; protected proof pending. | Verify exact push run. |
+| C09 Acquisition through retention | deferred | GTM@0.3.2 | Skill product owner | No outside-user or repeat-use evidence. | Revisit after external pilot. |
+| C10 Business operations | covered | TAD/GTM@0.3.2 | Skill maintainer | Existing catalog and workflow own operations. | Review first protected use. |
+| C11 Organization and obligations | not-applicable | TAD@0.3.2 | Skill owner | No new entity, hiring, or external data; reviewed 2026-12-18. | Revisit before public service. |
+| C12 Financial viability | covered | GTM@0.3.2 | Skill product owner | No paid runtime; provider cost remains unknown. | Verify $0 capacity per effect. |
+| C13 Capital and milestones | not-applicable | GTM@0.3.2 | Skill owner | No funding ask; reviewed 2026-12-18. | Revisit if monetized. |
+| C14 ADLC execution | covered | TAD/MVP@0.3.2 | Skill maintainer | Exact source checks and separate release receipts. | Verify protected refresh. |
+| C15 Audience projections | not-applicable | GTM@0.3.2 | Skill owner | No external deck, plan, or model; reviewed 2026-12-18. | Revisit before audience handoff. |
+| C16 Learning and next increment | deferred | GTM@0.3.2 | Skill product owner | Ten-use learning sample not collected. | Review after 10 closeouts. |
 
 ## Reference implementation
 
 These names and paths identify the non-binding current implementation only. The skill repository is
 `agentic-skills`, its lifecycle owner is `agentic-os`, and the projection owner is `agentic-gateway`.
-The reusable file is `skills/adlc-closeout/SKILL.md`; its catalog is `catalog/skills.json`. The
+The reusable files are `skills/adlc-closeout/SKILL.md` and `skills/lifecycle/SKILL.md`; their catalog
+is `catalog/skills.json`. The
 corresponding lifecycle plan is
 `agentic-os/guides/prd-tad-adr-mvp-gtm-coordinated-repo-closeout.md`. Repository baselines at START
-were `agentic-skills@a088ae2dadec1f77b260d27b73e6a29662c42251` and
-`agentic-os@e3d9ea02b7c3c40f9905b57db493fcd30751c9d2`; candidate changes remain subject to exact
+were `agentic-skills@d63025ea9c734012bc6240fe0c86376f2177edd7` and
+`agentic-os@2b2e1a1bb4bca51e0957c13bdc5a1961eedff382`; candidate changes remain subject to exact
 protected checks and owner approval. The current protected push workflow uses `gateway-refresh` for
 automatic projection evidence. This record follows the task-specified planning guideline at v3.5.5;
 its Gateway catalog identity is `guideline/prd-tad-adr-mvp-gtm`.
