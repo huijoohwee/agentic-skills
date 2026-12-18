@@ -57,6 +57,13 @@
       "path": "skills/code-review/SKILL.md",
       "sizeBytes": 4508,
       "sha256": "29adc9082762cad484eb314c8f64ff6990eec4fcb4301ebdd7fc70558e33b21e"
+    },
+    {
+      "id": "web-app",
+      "description": "Build, audit and verify universal offline-capable Web Apps and PWAs with zero runtime dependencies.",
+      "path": "skills/web-app/SKILL.md",
+      "sizeBytes": 5654,
+      "sha256": "21984cc1bc748607d799c2a82e9a6cc0e8f88f88e9fa450fe506a8393a7b7f49"
     }
   ]
 }
