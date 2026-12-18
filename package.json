@@ -18,6 +18,6 @@
     "end": "agentic-os release-common complete-adlc --apply --timeout-ms=300000"
   },
   "devDependencies": {
-    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/dbe90f8c3c761100b4a1a1fa7b18c405f15e6641"
+    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/fbb8cc15017459f55b09d536abd3e3e5f25f0d1a"
   }
 }
