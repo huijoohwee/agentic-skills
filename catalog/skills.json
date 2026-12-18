@@ -45,6 +45,13 @@
       "sha256": "ad928ec5eb745a0dcf830b825e7cb070fa7d911231482eafdba0a8cd5e265494"
     },
     {
+      "id": "lifecycle",
+      "description": "Use when opening, checking, publishing or closing a scoped Agentic OS change, or recovering from a refused lane transition.",
+      "path": "skills/lifecycle/SKILL.md",
+      "sizeBytes": 4461,
+      "sha256": "5eadadab1126d3e9d89698464a14801df752bc640117101327268affd9d3447c"
+    },
+    {
       "id": "code-review",
       "description": "Review a bounded change against an accepted plan; report evidence-backed defects and verify feedback. Use for read-only review or review-comment disposition.",
       "path": "skills/code-review/SKILL.md",
