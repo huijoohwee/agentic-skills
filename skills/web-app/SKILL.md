@@ -81,6 +81,10 @@ fork frontends by operating system or add paid store, vendor or runtime dependen
   with O(1) timestamps, immediate upward changes, five seconds of quiet before downward changes and
   zero background timers. Never infer modality from user agent, dimensions or device enumeration.
 
+- For transit maps, test stop search, touch, keyboard, budget, departure, Back and offline reload.
+  Distinguish scheduled times from estimates. Show walking limits, source date and gaps. Verify
+  direction, midnight, missed connections and unit-to-venue links. Keep location private.
+
 ## Verify the rendered app
 
 - Check desktop and mobile widths, JavaScript-disabled baseline when server-rendered, CSP response,
