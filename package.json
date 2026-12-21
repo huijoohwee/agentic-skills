@@ -18,6 +18,6 @@
     "end": "agentic-os release-common complete-adlc --apply"
   },
   "devDependencies": {
-    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/80e8c731f4aac4f3f2a92b27edd57ec2209e19f3"
+    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/1c3685e098b67f3fe66fe8bfff2c4b561f388329"
   }
 }
