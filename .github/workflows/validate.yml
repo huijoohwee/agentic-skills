@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - uses: huijoohwee/agentic-os/.github/actions/owner-reuse@9f8591fe012973da8cce60b4d033cbbf0b07f32f
+      - uses: huijoohwee/agentic-os/.github/actions/owner-reuse@4c8cf752cd0dd10062997d7c67ff8e8ad2d03017
         with:
           baseline: 1eed2a1a02cb46b7005d51c0351f75e12b0ecc42
       - run: npm ci --ignore-scripts --no-audit --no-fund
