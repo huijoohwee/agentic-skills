@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { devNull, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 
-const STEP = 'Stage verified projections in an isolated checkout';
 const BRANCH = 'automation/agentic-skills-aaaaaaaaaaaa';
+const REVISION = 'a'.repeat(40);
 const OWNED = ['owners.json', 'index.json', 'pin.json', 'browse.json', 'README.md'].map(name => `references/${name}`);
 const env = { PATH: process.env.PATH, HOME: tmpdir(), GIT_CONFIG_GLOBAL: devNull, GIT_CONFIG_NOSYSTEM: '1',
   GIT_AUTHOR_NAME: 'test', GIT_AUTHOR_EMAIL: 'test@example.com',
@@ -15,12 +15,16 @@ const env = { PATH: process.env.PATH, HOME: tmpdir(), GIT_CONFIG_GLOBAL: devNull
 /** Return the exact shell body that CI runs for one named workflow step. */
 function stepScript(name) {
   const lines = readFileSync(new URL('../.github/workflows/validate.yml', import.meta.url), 'utf8').split('\n');
-  const start = lines.indexOf('        run: |', lines.indexOf(`        name: ${name}`));
-  assert.ok(start > 0, `workflow step not found: ${name}`);
+  const named = lines.findIndex(line => line.replace(/^ {6}(?:- | {2})/u, '') === `name: ${name}`);
+  assert.ok(named > 0, `workflow step not found: ${name}`);
+  const start = lines.indexOf('        run: |', named);
   const end = lines.findIndex((line, index) => index > start && line && !line.startsWith(' '.repeat(10)));
   return lines.slice(start + 1, end < 0 ? undefined : end).map(line => line.slice(10)).join('\n');
 }
 
+const runStep = (name, workspace, extra) => spawnSync('bash',
+  ['--noprofile', '--norc', '-e', '-o', 'pipefail', '-c', stepScript(name)], { cwd: workspace, encoding: 'utf8',
+    env: { ...env, GITHUB_WORKSPACE: workspace, EXPECTED_BRANCH: BRANCH, SKILL_SOURCE_REVISION: REVISION, ...extra } });
 const git = (cwd, ...args) => execFileSync('git', args, { cwd, env, encoding: 'utf8', stdio: 'pipe' }).trim();
 function write(root, files) {
   for (const [path, text] of Object.entries(files)) {
@@ -54,11 +58,8 @@ test('refreshes an open Gateway branch after main regenerated the same reference
   const output = join(workspace, 'output.txt');
   writeFileSync(output, '');
 
-  const result = spawnSync('bash', ['--noprofile', '--norc', '-e', '-o', 'pipefail', '-c', stepScript(STEP)], {
-    cwd: workspace, encoding: 'utf8',
-    env: { ...env, GITHUB_WORKSPACE: workspace, GITHUB_OUTPUT: output, GATEWAY_MAIN_SHA: mainHead,
-      EXPECTED_BRANCH: BRANCH, EXPECTED_BRANCH_HEAD: branchHead, SKILL_SOURCE_REVISION: 'a'.repeat(40) },
-  });
+  const result = runStep('Stage verified projections in an isolated checkout', workspace, {
+    GITHUB_OUTPUT: output, GATEWAY_MAIN_SHA: mainHead, EXPECTED_BRANCH_HEAD: branchHead });
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
 
   const head = git(publish, 'rev-parse', 'HEAD');
@@ -66,4 +67,63 @@ test('refreshes an open Gateway branch after main regenerated the same reference
   for (const ancestor of [mainHead, branchHead]) git(publish, 'merge-base', '--is-ancestor', ancestor, head);
   assert.deepEqual(git(publish, 'diff', '--name-only', mainHead, head).split('\n').sort(), [...OWNED].sort());
   for (const path of OWNED) assert.equal(git(publish, 'show', `${head}:${path}`), 'regenerated');
+});
+
+/** Run the publish step with a local Gateway remote and a scripted `gh`; the last reply repeats. */
+function publish(t, { open, replies }) {
+  const workspace = mkdtempSync(join(tmpdir(), 'gateway-publish-'));
+  t.after(() => rmSync(workspace, { recursive: true, force: true }));
+  const origin = join(workspace, 'origin.git'), checkout = join(workspace, 'gateway-publish');
+  const bin = join(workspace, 'bin'), calls = join(workspace, 'calls.txt');
+  mkdirSync(checkout);
+  git(workspace, 'init', '--quiet', '--bare', origin);
+  git(checkout, 'init', '--quiet', '--initial-branch=main');
+  const before = commit(checkout, 'earlier refresh', owned('earlier refresh'));
+  if (open) git(checkout, 'push', '--quiet', origin, `HEAD:refs/heads/${BRANCH}`);
+  const head = commit(checkout, 'refresh', owned('regenerated'));
+  replies({ before, head }).forEach((change, index) => write(workspace, { [`replies/${index + 1}.json`]: JSON.stringify({
+    state: 'OPEN', url: 'https://github.com/huijoohwee/agentic-gateway/pull/148', headRefOid: head, headRefName: BRANCH,
+    headRepositoryOwner: { login: 'huijoohwee' }, baseRefName: 'main', body: `Text\n\nSource-Revision: ${REVISION}\n`, ...change }) }));
+  write(bin, { gh: `#!/usr/bin/env bash
+echo "gh $1 $2" >> "${calls}"
+[[ "$2" == create ]] && { echo https://github.com/huijoohwee/agentic-gateway/pull/148; exit 0; }
+n="$(grep -c 'gh pr view' "${calls}")"
+while [[ ! -f "${workspace}/replies/$n.json" ]]; do n=$((n - 1)); done
+cat "${workspace}/replies/$n.json"
+`, sleep: `#!/usr/bin/env bash\necho "sleep $1" >> "${calls}"\n` });
+  execFileSync('chmod', ['+x', join(bin, 'gh'), join(bin, 'sleep')]);
+  const result = runStep('Publish a Gateway refresh pull request', workspace, {
+    PATH: `${bin}:${env.PATH}`, RUNNER_TEMP: workspace, AGENTIC_GATEWAY_REFRESH_TOKEN: 'test', GH_TOKEN: 'test',
+    EXPECTED_BRANCH_HEAD: open ? before : '', EXPECTED_PR_NUMBER: open ? '148' : '', EXPECTED_TARGET_HEAD: head,
+    GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: `url.${origin}.insteadOf`,
+    GIT_CONFIG_VALUE_0: 'https://github.com/huijoohwee/agentic-gateway.git' });
+  const log = existsSync(calls) ? readFileSync(calls, 'utf8').trim().split('\n') : [];
+  return { result, head, before, pushed: git(origin, 'rev-parse', BRANCH), log };
+}
+
+test('waits for an open Gateway pull request to show the pushed commit', t => {
+  const { result, head, pushed, log } = publish(t, { open: true,
+    replies: ({ before }) => [{ headRefOid: before }, { headRefOid: before }, {}] });
+  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+  assert.equal(pushed, head);
+  assert.match(result.stdout, /^Updated Gateway refresh PR: https:\/\/github\.com\/huijoohwee\/agentic-gateway\/pull\/148$/mu);
+  assert.deepEqual(log, ['gh pr view', 'sleep 2', 'gh pr view', 'sleep 2', 'gh pr view']);
+});
+
+test('stops after a bounded wait and names every check that failed', t => {
+  const { result, head, before, log } = publish(t, { open: true,
+    replies: ({ before }) => [{ headRefOid: before, state: 'CLOSED', body: 'No marker' }] });
+  assert.equal(result.status, 1, `${result.stdout}\n${result.stderr}`);
+  assert.match(result.stdout, new RegExp(`^::error::.*state is CLOSED, expected OPEN; head is ${before}, expected ${head}; `
+    + 'source revision lines is 0, expected 1$', 'mu'));
+  assert.equal(log.filter(call => call === 'gh pr view').length, 6);
+  assert.equal(log.filter(call => call === 'sleep 2').length, 5);
+});
+
+test('creates a Gateway pull request when none is open', t => {
+  const { result, head, pushed, log } = publish(t, { open: false, replies: () => [{}] });
+  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+  assert.equal(pushed, head);
+  assert.match(result.stdout, /^Created Gateway refresh PR: /mu);
+  assert.deepEqual(log, ['gh pr create', 'gh pr view']);
 });
