@@ -1,8 +1,8 @@
 ---
 title: "Protected source closeout and shared skill refresh"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.3.3"
-revision: "0.3.3"
+version: "0.3.4"
+revision: "0.3.4"
 date: "2026-12-28"
 lang: "en"
 frontmatter_contract: "required"
@@ -14,11 +14,11 @@ local_rung: "spec-complete"
 delivered_rung: "undocumented"
 load_policy: "on-demand"
 assumption_ids: ["A01", "A02", "A03"]
-prd_revision: "0.3.3"
-tad_revision: "0.3.3"
-adr_revision: "0.3.3"
-mvp_revision: "0.3.3"
-gtm_revision: "0.3.3"
+prd_revision: "0.3.4"
+tad_revision: "0.3.4"
+adr_revision: "0.3.4"
+mvp_revision: "0.3.4"
+gtm_revision: "0.3.4"
 ---
 
 # Protected source closeout and shared skill refresh
@@ -40,12 +40,17 @@ protected workflow. Measure both from END invocation.
 
 ### Current candidate scope
 
-This source increment retires `skills/lifecycle/SKILL.md` and its catalog entry. `agentic-os` owns that
-skill, because its tests check the text against the real lifecycle commands. The copy here was
-byte-identical, but nothing kept the two in step. The generated Skills projection refresh is required
-for this change, while Gateway review, merge, and deployment remain separate.
+This increment updates the plan only; no portable skill changes. It records two results:
 
-Shared-skill disposition: updated — skills/lifecycle/SKILL.md is retired here; `agentic-os` remains its single owner.
+- **Lifecycle retirement is complete.** [Change 64](https://github.com/huijoohwee/agentic-skills/pull/64) removed
+  `skills/lifecycle/SKILL.md` and its catalog entry. The protected push run
+  [52168398482](https://github.com/huijoohwee/agentic-skills/actions/runs/52168398482) passed `check`, `test` and
+  `gateway-refresh` at `9b9672dcc5bb4297d48f9812c79f30c22355088d`. `agentic-os` is the only owner of that skill.
+- **Each skill and plan has one owner.** `agentic-os` owns the canvas skill, including its sketch guidance, so this
+  repository adds no canvas or sketch skill. `agentic-graph` owns its canvas authoring plan. Link to the owner instead
+  of copying its text here.
+
+Shared-skill disposition: no-change — this increment updates the plan and changes no reusable skill.
 
 | Pain-point field | Record |
 |---|---|
@@ -133,8 +138,8 @@ updates. Recovery preserves the lane and rechecks the same protected run after i
 ## MVP
 
 The smallest useful slice is the short procedure, catalog entry, and this joined planning record.
-The source repository's `check` and `test` validate its portable surface. Protected push CI must
-verify the exact skill and refresh run after merge. Until then, delivered readiness remains
+The source repository's `check` and `test` validate its portable surface. The lifecycle retirement is
+the first `updated` closeout with a verified protected push and refresh run. Delivered readiness stays
 `undocumented`; no projection merge or deployment is claimed.
 
 ## GTM
@@ -158,27 +163,27 @@ revert is protected and checked. No secret value or new permission is part of th
 ## C01–C16 coverage
 
 Counts: 16/16 dispositioned; 10/12 applicable covered; 2 deferred; 4 not applicable. Source revision
-is continuity `AGENTIC-SKILLS-ADLC-CLOSEOUT-001@0.3.3`; protected proof remains pending until its
-exact push workflow succeeds.
+is continuity `AGENTIC-SKILLS-ADLC-CLOSEOUT-001@0.3.4`. The 0.3.3 retirement has protected proof; this
+plan-only revision needs no refresh proof.
 
 | ID | Disposition | Source / revision | Owner | Evidence or explicit gap | Next check |
 |---|---|---|---|---|---|
-| C01 Purpose, user, pain | covered | PRD@0.3.3 | Skill product owner | Missing disposition and excess wait; impact unmeasured. | Measure next 10 closeouts. |
-| C02 Market and timing | not-applicable | GTM@0.3.3 | Skill product owner | Internal workflow only; reviewed 2026-12-18. | Revisit for external offer. |
-| C03 Offer and alternatives | covered | PRD/GTM@0.3.3 | Skill product owner | Manual instructions are the alternative; no paid offer. | Revisit on buyer evidence. |
-| C04 Product and experience | covered | PRD@0.3.3 | Skill maintainer | Portable text; offline prep; no mobile UI claim. | Check host discovery. |
-| C05 Architecture and data | covered | TAD@0.3.3 | Skill maintainer | Plain text and catalog; no runtime storage. | Validate source package. |
-| C06 Quality, security, and AI | covered | TAD/MVP@0.3.3 | Skill maintainer | No secret, model call, or external dependency. | Run source check and tests. |
-| C07 Decisions and tradeoffs | covered | ADR@0.3.3 | Skill maintainer | Conditional refresh chosen; alternatives recorded. | Revisit on workflow change. |
-| C08 Smallest validated slice | covered | MVP@0.3.3 | Skill maintainer | Source check/test; protected proof pending. | Verify exact push run. |
-| C09 Acquisition through retention | deferred | GTM@0.3.3 | Skill product owner | No outside-user or repeat-use evidence. | Revisit after external pilot. |
-| C10 Business operations | covered | TAD/GTM@0.3.3 | Skill maintainer | Existing catalog and workflow own operations. | Review first protected use. |
-| C11 Organization and obligations | not-applicable | TAD@0.3.3 | Skill owner | No new entity, hiring, or external data; reviewed 2026-12-18. | Revisit before public service. |
-| C12 Financial viability | covered | GTM@0.3.3 | Skill product owner | No paid runtime; provider cost remains unknown. | Verify $0 capacity per effect. |
-| C13 Capital and milestones | not-applicable | GTM@0.3.3 | Skill owner | No funding ask; reviewed 2026-12-18. | Revisit if monetized. |
-| C14 ADLC execution | covered | TAD/MVP@0.3.3 | Skill maintainer | Exact source checks and separate release receipts. | Verify protected refresh. |
-| C15 Audience projections | not-applicable | GTM@0.3.3 | Skill owner | No external deck, plan, or model; reviewed 2026-12-18. | Revisit before audience handoff. |
-| C16 Learning and next increment | deferred | GTM@0.3.3 | Skill product owner | Ten-use learning sample not collected. | Review after 10 closeouts. |
+| C01 Purpose, user, pain | covered | PRD@0.3.4 | Skill product owner | Missing disposition and excess wait; impact unmeasured. | Measure next 10 closeouts. |
+| C02 Market and timing | not-applicable | GTM@0.3.4 | Skill product owner | Internal workflow only; reviewed 2026-12-18. | Revisit for external offer. |
+| C03 Offer and alternatives | covered | PRD/GTM@0.3.4 | Skill product owner | Manual instructions are the alternative; no paid offer. | Revisit on buyer evidence. |
+| C04 Product and experience | covered | PRD@0.3.4 | Skill maintainer | Portable text; offline prep; no mobile UI claim. | Check host discovery. |
+| C05 Architecture and data | covered | TAD@0.3.4 | Skill maintainer | Plain text and catalog; no runtime storage. | Validate source package. |
+| C06 Quality, security, and AI | covered | TAD/MVP@0.3.4 | Skill maintainer | No secret, model call, or external dependency. | Run source check and tests. |
+| C07 Decisions and tradeoffs | covered | ADR@0.3.4 | Skill maintainer | Conditional refresh chosen; alternatives recorded. | Revisit on workflow change. |
+| C08 Smallest validated slice | covered | MVP@0.3.4 | Skill maintainer | Source check/test; run 52168398482 passed with refresh. | Reverify on the next `updated` closeout. |
+| C09 Acquisition through retention | deferred | GTM@0.3.4 | Skill product owner | No outside-user or repeat-use evidence. | Revisit after external pilot. |
+| C10 Business operations | covered | TAD/GTM@0.3.4 | Skill maintainer | Existing catalog and workflow own operations. | Review first protected use. |
+| C11 Organization and obligations | not-applicable | TAD@0.3.4 | Skill owner | No new entity, hiring, or external data; reviewed 2026-12-18. | Revisit before public service. |
+| C12 Financial viability | covered | GTM@0.3.4 | Skill product owner | No paid runtime; provider cost remains unknown. | Verify $0 capacity per effect. |
+| C13 Capital and milestones | not-applicable | GTM@0.3.4 | Skill owner | No funding ask; reviewed 2026-12-18. | Revisit if monetized. |
+| C14 ADLC execution | covered | TAD/MVP@0.3.4 | Skill maintainer | Exact source checks and separate release receipts. | Verify refresh on the next `updated` closeout. |
+| C15 Audience projections | not-applicable | GTM@0.3.4 | Skill owner | No external deck, plan, or model; reviewed 2026-12-18. | Revisit before audience handoff. |
+| C16 Learning and next increment | deferred | GTM@0.3.4 | Skill product owner | Ten-use learning sample not collected. | Review after 10 closeouts. |
 
 ## Reference implementation
 
