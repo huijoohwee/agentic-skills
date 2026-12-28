@@ -11,6 +11,8 @@ Cover only applicable risks and evidence:
 
 - user goal, model/provider boundary, local/offline needs, data sent, retention, and deletion;
 - tool inventory, least privilege, untrusted inputs, prompt-injection exposure, and human confirmation for consequential actions;
+- capability discovery by task, reuse of available tools, and visible dependencies before selection;
+- acceptance cases for absent access, revoked consent, missing dependencies and a declined suggestion;
 - bounded context, latency, retries, token/cash budgets, cancellation, and fallback behavior;
 - evaluation dataset provenance, task metrics, deterministic contract tests, and a separately reported semantic-quality method;
 - red-team scenarios tied to threat models, severity, reproducibility, mitigations, and residual risk;

@@ -28,6 +28,13 @@ JSON-quoted `name` and `description` field, avoiding YAML scalar inference acros
 below 8 KiB and 600 lines. `npm run check` verifies paths, size limits, front matter, declared
 references, and digests; `npm test` runs catalog conformance cases.
 
+## Choosing guidance
+
+Use [skill-selection](skills/skill-selection/SKILL.md) to compare short task descriptions,
+inspect prerequisites and explain access gaps before requesting any host action. Each role
+lists 1 to 32 unique skill IDs from this catalog. A consumer can use these links in either
+direction without reading the procedures or granting access.
+
 ## Portable agent definitions
 
 `agents/<id>/AGENT.md` contains plain Markdown role guidance. `catalog/agents.json` binds each stable

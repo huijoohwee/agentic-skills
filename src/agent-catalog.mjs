@@ -155,8 +155,9 @@ export function validateAgentCatalog(root) {
     if (path !== `agents/${id}/AGENT.md`) issues.push(`${id}: path must be agents/${id}/AGENT.md`);
     if (!Number.isSafeInteger(sizeBytes) || sizeBytes < 1) issues.push(`${id}: sizeBytes must be positive`);
     if (typeof sha256 !== 'string' || !SHA256.test(sha256)) issues.push(`${id}: sha256 must be lowercase SHA-256`);
-    if (!Array.isArray(skillIds) || skillIds.some(value => typeof value !== 'string')
-        || new Set(skillIds).size !== skillIds.length) issues.push(`${id}: skills must be unique catalog IDs`);
+    if (!Array.isArray(skillIds) || skillIds.length < 1 || skillIds.length > 32
+        || skillIds.some(value => typeof value !== 'string')
+        || new Set(skillIds).size !== skillIds.length) issues.push(`${id}: skills must contain 1 to 32 unique catalog IDs`);
     else for (const skillId of skillIds) if (!skills.has(skillId)) issues.push(`${id}: unknown skill ${skillId}`);
     if (path !== `agents/${id}/AGENT.md`) continue;
     const agentDirectory = resolve(repository, dirname(path));
