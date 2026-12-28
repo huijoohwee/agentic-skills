@@ -96,3 +96,10 @@ test('rejects unsafe catalog paths, symlinked definitions, and unlisted files', 
   assert.throws(() => validateAgentCatalog(extra), error =>
     error instanceof AgentCatalogValidationError && error.issues.some(issue => issue.includes('only a regular AGENT.md')));
 });
+
+test('role dependencies fit the portable host budget and cannot repeat', () => {
+  for (const skills of [[], ['demo-skill', 'demo-skill'], Array.from({ length: 33 }, (_, i) => 'skill-' + i)]) {
+    const root = fixture({ skills });
+    assert.throws(() => validateAgentCatalog(root), /1 to 32 unique catalog IDs/u);
+  }
+});

@@ -1,6 +1,6 @@
 {
   "schema": "agentic-skills/catalog/v1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "skills": [
     {
       "id": "adlc-closeout",
@@ -13,8 +13,8 @@
       "id": "build-prd-agentic",
       "description": "Add model, tool, evaluation, privacy, and red-team criteria to an agent or LLM application PRD. Use with build-prd-core.",
       "path": "skills/build-prd-agentic/SKILL.md",
-      "sizeBytes": 1417,
-      "sha256": "6776d5041fb02c9914b1ec935dcd324d73d90fa7e313891b797964bb08e4245f"
+      "sizeBytes": 1621,
+      "sha256": "929cc8b43cbebe638a4358911297b46597148376ca5b2d0ece8710328b0bdcc7"
     },
     {
       "id": "build-prd-core",
@@ -50,6 +50,13 @@
       "path": "skills/code-review/SKILL.md",
       "sizeBytes": 4508,
       "sha256": "29adc9082762cad484eb314c8f64ff6990eec4fcb4301ebdd7fc70558e33b21e"
+    },
+    {
+      "id": "skill-selection",
+      "description": "Find and compare portable skills by task, inspect role dependencies and access needs, and explain a safe choice before loading instructions.",
+      "path": "skills/skill-selection/SKILL.md",
+      "sizeBytes": 2240,
+      "sha256": "3c94c4abc9c0efd62f96cbfab80817bba84aa2692e5d6231d68b086f28b22b42"
     },
     {
       "id": "web-app",
