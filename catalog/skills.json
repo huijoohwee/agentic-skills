@@ -1,6 +1,6 @@
 {
   "schema": "agentic-skills/catalog/v1",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "skills": [
     {
       "id": "adlc-closeout",
@@ -13,8 +13,8 @@
       "id": "build-prd-agentic",
       "description": "Add model, tool, evaluation, privacy, and red-team criteria to an agent or LLM application PRD. Use with build-prd-core.",
       "path": "skills/build-prd-agentic/SKILL.md",
-      "sizeBytes": 1621,
-      "sha256": "929cc8b43cbebe638a4358911297b46597148376ca5b2d0ece8710328b0bdcc7"
+      "sizeBytes": 2446,
+      "sha256": "c184b96a5923c8d0ad58a1fea2bd1bb67d227df897a27560ebec5d5dd19ded73"
     },
     {
       "id": "build-prd-core",

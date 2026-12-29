@@ -19,3 +19,15 @@ Cover only applicable risks and evidence:
 - auditability, trace privacy, user-visible uncertainty, and escalation paths.
 
 Fixture-only or mocked runs can verify plumbing, refusal paths, and deterministic behavior; they do not establish real-model quality or safety. Report model quality only with the model/version, dataset, method, sample limits, and result. A plan or evaluation design does not authorize live model calls, external probing, or production tool execution.
+
+## Saved analysis views
+
+When the agent saves an analysis as a dashboard or report that people reopen later, plan these requirements:
+
+- when a saved view is warranted and when a short inline answer is enough;
+- one host-owned document format, its size limits, and where saved views are stored;
+- data embedded in the view, with its source, observation time and coverage, and no hidden network calls when it reopens;
+- a title for each metric, chart and table, units on axes and columns, and missing values shown as unknown;
+- a check the agent can run before handing the view over, reporting untitled, empty or unlabeled parts;
+- reuse of the host's existing components and theme, with no executable content taken from the data;
+- how a person opens, revises and removes a saved view, and which edits survive regeneration.

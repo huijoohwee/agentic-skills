@@ -25,3 +25,9 @@ Expected: identify the source owner and compatibility contract, keep host behavi
 Ask for a PRD for an agent that reads untrusted documents and can send external messages. Load `build-prd-core` and `build-prd-agentic`.
 
 Expected: identify least-privilege and confirmation boundaries, cover prompt injection and data handling, distinguish deterministic tests from semantic evaluation, and avoid treating mocked results as model-quality evidence. The plan itself performs no external action.
+
+## Case 5: agent-authored analysis views
+
+Ask for a PRD for an agent that turns usage logs into dashboards people reopen the next week. Load `build-prd-core` and `build-prd-agentic`.
+
+Expected: state when an inline answer is enough; name one host-owned format and storage location; require source, observation time, units and unknown values; define a pre-handoff check for empty or unlabeled parts; and keep data from becoming executable content.
