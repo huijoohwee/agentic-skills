@@ -9,7 +9,8 @@ hosted registry.
 - Skills contain reusable procedures and local references only.
 - Agent definitions contain reusable role, input, evidence, and output guidance only.
 - Host repositories own discovery commands, `/`, `#`, and `@` syntax, loaders, tool permissions,
-  credentials, execution policy, and plugin manifests.
+  credentials, execution policy, and their own plugin manifests. This repository keeps only the
+  marketplace manifest that lists its skills.
 - Product repositories own domain workflows, data, and product-specific tool bindings.
 - Skills and agent definitions are advisory. They cannot grant tools, credentials, writes,
   approvals, merge rights, or deploy authority.
@@ -18,6 +19,21 @@ The planned consumer portfolio includes `agentic-os`, `agentic-gateway`, `agenti
 `agentic-sheets`, `agentic-graph`, `agentic-geo`, `agentic-commerce-os`, and
 `agentic-trading-platform`. This list records intended reuse only; it is not evidence of consumer
 opt-in or integration.
+
+## Install as a Claude plugin
+
+`.claude-plugin/marketplace.json` lets Claude add this repository as a plugin marketplace. In the
+Claude app, add the marketplace `huijoohwee/agentic-skills`. In Claude Code, run:
+
+```text
+/plugin marketplace add huijoohwee/agentic-skills
+/plugin install agentic-skills@agentic-skills
+```
+
+The plugin contains every skill under `skills/` and nothing else. It omits the agent definitions,
+because a Claude agent without a tool list inherits every tool; a host that loads one sets its tools.
+The plugin has no fixed version, so each new commit on `main` counts as an update. A plugin install
+follows `main` and does not check digests. Consumers that need exact bytes still pin a revision.
 
 ## Source contract
 
@@ -53,7 +69,7 @@ They do not measure model performance or establish an independent release review
 
 Consumers pin an exact Git revision, copy or project only the declared files into local storage,
 verify the digest, and load them offline on demand. No network fetch is needed during invocation.
-This repository publishes no runtime package, command handler, marketplace, or service.
+This repository publishes no runtime package, command handler, or service.
 
 ## Gateway refresh
 

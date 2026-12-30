@@ -1,0 +1,20 @@
+{
+  "name": "agentic-skills",
+  "description": "Portable, plain-text agent skills with stable identities and exact content digests.",
+  "owner": {
+    "name": "huijoohwee",
+    "url": "https://github.com/huijoohwee"
+  },
+  "plugins": [
+    {
+      "name": "agentic-skills",
+      "displayName": "Agentic Skills",
+      "description": "Portable skills for PRD planning, code review, skill selection, web apps and ADLC closeout.",
+      "source": "./skills",
+      "skills": "./",
+      "license": "MIT",
+      "homepage": "https://github.com/huijoohwee/agentic-skills",
+      "repository": "https://github.com/huijoohwee/agentic-skills"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 doc_type: "PRD-TAD-ADR-MVP-GTM"
 title: "Choose portable guidance by task"
 continuity_id: "PORTABLE-SKILL-SELECTION-001"
-version: "0.1.0"
+version: "0.2.0"
 owner: "agentic-skills"
 load_policy: "on-demand"
 ---
@@ -15,11 +15,15 @@ A person selecting a procedure needs to know why it fits, whether the local copy
 available and what access would still be needed. A role can depend on several procedures.
 The user must be able to decline a suggestion and continue with available resources.
 
+A person who finds this repository also expects to add it to Claude as a plugin marketplace.
+Claude refused it because `.claude-plugin/marketplace.json` was missing.
+
 ## TAD
 
 The skill catalog supplies exact identity and bytes. The role catalog supplies directed
 links to skills. Validate 1 to 32 distinct known skills per role to match the portable host.
 Consumers own search, presentation, verified loading and access checks.
+One marketplace manifest exposes `skills/` as a single plugin. A test keeps it equal to the catalog.
 
 ## ADR
 
@@ -27,16 +31,20 @@ Keep selection guidance in a portable procedure. The agentic planning profile re
 evidence for missing access and dependencies. Catalog entries confer no authority.
 Reuse the existing catalogs and introduce no runtime package, service or permission store.
 
+Root the plugin at `skills/` instead of the repository. A repository root would also load
+`agents/code-reviewer/AGENT.md` as an agent that inherits every tool, which this source must not grant.
+Leave the version unset so an install follows each protected commit without a second version to bump.
+
 ## MVP
 
 Run source validation and the catalog tests. Reject missing, duplicate, empty and excessive
 role links. Check the case where a review role names a known skill but the host lacks a
 verified copy. The result should explain the gap and leave other instructions unloaded.
+Add the marketplace to Claude, install the plugin and confirm that it lists only the catalog skills.
 
 ## GTM
 
 Publish through the existing protected source refresh. Verify downstream pins separately.
 Measure successful selections and unresolved prerequisites before claiming adoption.
 
-Shared-skill disposition: updated — skills/skill-selection/SKILL.md guides selection and
-skills/build-prd-agentic/SKILL.md covers consent and missing dependencies in planning.
+Shared-skill disposition: no-change — this increment adds a marketplace manifest and changes no skill text.
