@@ -1,0 +1,13 @@
+{
+  "name": "agentic-skills",
+  "displayName": "Agentic Skills",
+  "description": "Portable skills for PRD planning, code review, skill selection, web apps and ADLC closeout.",
+  "author": {
+    "name": "huijoohwee",
+    "url": "https://github.com/huijoohwee"
+  },
+  "homepage": "https://github.com/huijoohwee/agentic-skills",
+  "repository": "https://github.com/huijoohwee/agentic-skills",
+  "license": "MIT",
+  "agents": []
+}

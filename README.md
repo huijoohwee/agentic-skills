@@ -30,6 +30,10 @@ Claude app, add the marketplace `huijoohwee/agentic-skills`. In Claude Code, run
 /plugin install agentic-skills@agentic-skills
 ```
 
+To upload the plugin instead, download this repository as a ZIP from GitHub and choose **Upload
+plugin** in the Claude app. `.claude-plugin/plugin.json` makes that archive a valid plugin. Use one
+method, not both. An uploaded copy does not follow `main`; upload a new ZIP to update it.
+
 The plugin contains every skill under `skills/` and nothing else. It omits the agent definitions,
 because a Claude agent without a tool list inherits every tool; a host that loads one sets its tools.
 The plugin has no fixed version, so each new commit on `main` counts as an update. A plugin install
