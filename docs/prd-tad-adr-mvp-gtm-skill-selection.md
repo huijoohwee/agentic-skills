@@ -2,7 +2,7 @@
 doc_type: "PRD-TAD-ADR-MVP-GTM"
 title: "Choose portable guidance by task"
 continuity_id: "PORTABLE-SKILL-SELECTION-001"
-version: "0.2.0"
+version: "0.3.0"
 owner: "agentic-skills"
 load_policy: "on-demand"
 ---
@@ -16,7 +16,8 @@ available and what access would still be needed. A role can depend on several pr
 The user must be able to decline a suggestion and continue with available resources.
 
 A person who finds this repository also expects to add it to Claude as a plugin marketplace.
-Claude refused it because `.claude-plugin/marketplace.json` was missing.
+Claude refused it because `.claude-plugin/marketplace.json` was missing. Uploading the repository
+as a ZIP also failed, because that path needs `.claude-plugin/plugin.json`.
 
 ## TAD
 
@@ -24,6 +25,7 @@ The skill catalog supplies exact identity and bytes. The role catalog supplies d
 links to skills. Validate 1 to 32 distinct known skills per role to match the portable host.
 Consumers own search, presentation, verified loading and access checks.
 One marketplace manifest exposes `skills/` as a single plugin. A test keeps it equal to the catalog.
+A root plugin manifest describes the same plugin for uploads. A test keeps the two descriptions equal.
 
 ## ADR
 
@@ -34,6 +36,8 @@ Reuse the existing catalogs and introduce no runtime package, service or permiss
 Root the plugin at `skills/` instead of the repository. A repository root would also load
 `agents/code-reviewer/AGENT.md` as an agent that inherits every tool, which this source must not grant.
 Leave the version unset so an install follows each protected commit without a second version to bump.
+An uploaded ZIP always has the repository as its root, so its manifest sets `"agents": []` to keep
+that agent out.
 
 ## MVP
 
@@ -47,4 +51,4 @@ Add the marketplace to Claude, install the plugin and confirm that it lists only
 Publish through the existing protected source refresh. Verify downstream pins separately.
 Measure successful selections and unresolved prerequisites before claiming adoption.
 
-Shared-skill disposition: no-change — this increment adds a marketplace manifest and changes no skill text.
+Shared-skill disposition: no-change — this increment adds a plugin manifest and changes no skill text.
