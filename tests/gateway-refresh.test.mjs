@@ -127,3 +127,28 @@ test('creates a Gateway pull request when none is open', t => {
   assert.match(result.stdout, /^Created Gateway refresh PR: /mu);
   assert.deepEqual(log, ['gh pr create', 'gh pr view']);
 });
+
+test('checks out the portable catalogs that Gateway verifies beside the listed entries', t => {
+  const workspace = mkdtempSync(join(tmpdir(), 'gateway-catalogs-'));
+  t.after(() => rmSync(workspace, { recursive: true, force: true }));
+  const script = stepScript('Refresh and validate Gateway reference projections');
+  const checkout = /^ *\{\n[\s\S]*?sparse-checkout set --no-cone --stdin$/mu.exec(script)?.[0];
+  assert.ok(checkout, 'sparse checkout not found');
+  write(workspace, { 'references/owners.json': JSON.stringify({
+    'agentic-skills': { entries: [{ path: 'skills/one/SKILL.md' }] }, other: { entries: [{ path: 'doc.md' }] } }) });
+  const files = { 'catalog/skills.json': '{}', 'catalog/agents.json': '{}', 'skills/one/SKILL.md': 'one', 'doc.md': 'doc', 'unlisted.md': 'x' };
+  const listed = owner => {
+    const repo = join(workspace, owner);
+    mkdirSync(repo);
+    git(repo, 'init', '--quiet', '--initial-branch=main');
+    const head = commit(repo, 'owner', files);
+    git(repo, 'checkout', '--quiet', '--orphan', 'empty');
+    git(repo, 'rm', '-r', '--quiet', '--cached', '.');
+    for (const path of Object.keys(files)) rmSync(join(repo, path));
+    execFileSync('bash', ['-e', '-o', 'pipefail', '-c', checkout], { cwd: workspace, env: { ...env, owner, repo }, stdio: 'pipe' });
+    git(repo, 'checkout', '--quiet', '--detach', head);
+    return Object.keys(files).filter(path => existsSync(join(repo, path)));
+  };
+  assert.deepEqual(listed('agentic-skills'), ['catalog/skills.json', 'catalog/agents.json', 'skills/one/SKILL.md']);
+  assert.deepEqual(listed('other'), ['doc.md']);
+});
