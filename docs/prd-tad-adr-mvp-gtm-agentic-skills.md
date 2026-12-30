@@ -1,9 +1,9 @@
 ---
 title: "Protected source closeout and shared skill refresh"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.3.4"
-revision: "0.3.4"
-date: "2026-12-28"
+version: "0.3.5"
+revision: "0.3.5"
+date: "2026-12-31"
 lang: "en"
 frontmatter_contract: "required"
 continuity_id: "AGENTIC-SKILLS-ADLC-CLOSEOUT-001"
@@ -14,11 +14,11 @@ local_rung: "spec-complete"
 delivered_rung: "undocumented"
 load_policy: "on-demand"
 assumption_ids: ["A01", "A02", "A03"]
-prd_revision: "0.3.4"
-tad_revision: "0.3.4"
-adr_revision: "0.3.4"
-mvp_revision: "0.3.4"
-gtm_revision: "0.3.4"
+prd_revision: "0.3.5"
+tad_revision: "0.3.5"
+adr_revision: "0.3.5"
+mvp_revision: "0.3.5"
+gtm_revision: "0.3.5"
 ---
 
 # Protected source closeout and shared skill refresh
@@ -40,17 +40,19 @@ protected workflow. Measure both from END invocation.
 
 ### Current candidate scope
 
-This increment updates the plan only; no portable skill changes. It records two results:
+This increment adds one portable skill, [presentation](../skills/presentation/SKILL.md): how to write, fill,
+export and check a slide deck with native tools.
 
-- **Lifecycle retirement is complete.** [Change 64](https://github.com/huijoohwee/agentic-skills/pull/64) removed
-  `skills/lifecycle/SKILL.md` and its catalog entry. The protected push run
-  [52168398482](https://github.com/huijoohwee/agentic-skills/actions/runs/52168398482) passed `check`, `test` and
-  `gateway-refresh` at `9b9672dcc5bb4297d48f9812c79f30c22355088d`. `agentic-os` is the only owner of that skill.
-- **Each skill and plan has one owner.** `agentic-os` owns the canvas skill, including its sketch guidance, so this
-  repository adds no canvas or sketch skill. `agentic-graph` owns its canvas authoring plan. Link to the owner instead
-  of copying its text here.
+- **Pain.** Deck work had no portable procedure, so each agent guessed the slide syntax. Guides gave a form of
+  speaker note that an export could print on the visible slide.
+- **Owner split.** `agentic-graph` owns the slide grammar, the exporter and its commands. The pitch-deck guideline
+  owns venture content and is reached through its Gateway reference. This repository owns only the short procedure.
+- **Acceptance.** The catalog and marketplace checks pass, and each case in
+  [presentation cases](../evals/presentation-cases.md) has one expected disposition.
+- **Order.** The `agentic-graph` change that provides `export:deck` merges first. Until then the skill's last export
+  rule applies: deliver the Markdown source and say that no file was produced.
 
-Shared-skill disposition: no-change — this increment updates the plan and changes no reusable skill.
+Shared-skill disposition: updated — `skills/presentation/SKILL.md` adds the portable deck procedure.
 
 | Pain-point field | Record |
 |---|---|
