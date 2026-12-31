@@ -1,6 +1,6 @@
 {
   "schema": "agentic-skills/catalog/v1",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "skills": [
     {
       "id": "accounting-review",
@@ -50,6 +50,13 @@
       "path": "skills/build-prd-product/SKILL.md",
       "sizeBytes": 1239,
       "sha256": "ad928ec5eb745a0dcf830b825e7cb070fa7d911231482eafdba0a8cd5e265494"
+    },
+    {
+      "id": "ci-economy",
+      "description": "Find why CI is slow, unreliable or costly from its own run history, repair one measured cause and prove that every test still runs. Use for slow pull request checks, tests that pass when repeated, changes that need many rounds, or high runner use.",
+      "path": "skills/ci-economy/SKILL.md",
+      "sizeBytes": 3928,
+      "sha256": "b9566600f794981a4d6dc3d27b68ecf241fd6092acabbe5f101335f0b27164bb"
     },
     {
       "id": "code-review",
