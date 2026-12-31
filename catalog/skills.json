@@ -1,7 +1,14 @@
 {
   "schema": "agentic-skills/catalog/v1",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "skills": [
+    {
+      "id": "accounting-review",
+      "description": "Review local bookkeeping evidence, invoices, payment allocations and bank reconciliation exceptions. Use for read-only accounting checks with traceable spreadsheet findings.",
+      "path": "skills/accounting-review/SKILL.md",
+      "sizeBytes": 3372,
+      "sha256": "32c4399728a1e786b8924d8e422f2da67617e49efa3dee23d0b7b3dfcf946b28"
+    },
     {
       "id": "adlc-closeout",
       "description": "Close a protected source change with its PRD, shared-skill disposition, exact checks, and automatic Skills refresh evidence.",
