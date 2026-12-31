@@ -1,8 +1,8 @@
 ---
 title: "Protected source closeout and shared skill refresh"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.3.5"
-revision: "0.3.5"
+version: "0.3.6"
+revision: "0.3.6"
 date: "2026-12-31"
 lang: "en"
 frontmatter_contract: "required"
@@ -14,11 +14,11 @@ local_rung: "spec-complete"
 delivered_rung: "undocumented"
 load_policy: "on-demand"
 assumption_ids: ["A01", "A02", "A03"]
-prd_revision: "0.3.5"
-tad_revision: "0.3.5"
-adr_revision: "0.3.5"
-mvp_revision: "0.3.5"
-gtm_revision: "0.3.5"
+prd_revision: "0.3.6"
+tad_revision: "0.3.6"
+adr_revision: "0.3.6"
+mvp_revision: "0.3.6"
+gtm_revision: "0.3.6"
 ---
 
 # Protected source closeout and shared skill refresh
@@ -40,19 +40,19 @@ protected workflow. Measure both from END invocation.
 
 ### Current candidate scope
 
-This increment adds one portable skill, [presentation](../skills/presentation/SKILL.md): how to write, fill,
-export and check a slide deck with native tools.
+This increment adds one portable skill, [ci-economy](../skills/ci-economy/SKILL.md): how to find why CI is slow,
+unreliable or costly from its own runs, repair one cause and prove that no test was lost.
 
-- **Pain.** Deck work had no portable procedure, so each agent guessed the slide syntax. Guides gave a form of
-  speaker note that an export could print on the visible slide.
-- **Owner split.** `agentic-graph` owns the slide grammar, the exporter and its commands. The pitch-deck guideline
-  owns venture content and is reached through its Gateway reference. This repository owns only the short procedure.
+- **Pain.** Agents guessed at CI fixes. In `agentic-os` a cache would have saved one second of a five-minute wait,
+  while one test step took 94% of it. Changes there needed up to 16 rounds, because each run hid the next failure.
+- **Owner split.** `agentic-os` owns the measuring command, the test selection and their evidence. Each repository owns
+  its workflows and its fixes. This repository owns only the short procedure, which names no provider or product.
 - **Acceptance.** The catalog and marketplace checks pass, and each case in
-  [presentation cases](../evals/presentation-cases.md) has one expected disposition.
-- **Order.** The `agentic-graph` change that provides `export:deck` merges first. Until then the skill's last export
-  rule applies: deliver the Markdown source and say that no file was produced.
+  [CI economy cases](../evals/ci-economy-cases.md) has one expected disposition.
+- **Order.** This change merges before the `agentic-os` lane whose plan names the skill, because END checks the named
+  file on protected `main`.
 
-Shared-skill disposition: updated — `skills/presentation/SKILL.md` adds the portable deck procedure.
+Shared-skill disposition: updated — agentic-skills/skills/ci-economy/SKILL.md
 
 | Pain-point field | Record |
 |---|---|
