@@ -89,8 +89,8 @@ older Skills revisions, because each refresh contains the whole catalog; their b
 
 `build-prd` holds one planning method and a short section for products, platforms and APIs, agent or
 LLM applications, and hackathon projects. A host loads one file and applies only the sections that
-fit. It replaces `build-prd-core`, `-product`, `-platform`, `-agentic` and `-hackathon`; consumers that
-pin an earlier revision keep those files until they move their pin. Host repositories own discovery
+fit. It replaces `build-prd-platform`, `-agentic` and `-hackathon`. `build-prd-core` and `-product` remain
+unchanged until `agentic-os` moves its pins to `build-prd`; then they are removed. Use `build-prd` for new work. Host repositories own discovery
 and invocation.
 
 [`evals/build-prd-cases.md`](./evals/build-prd-cases.md) provides manual behavior cases. They do not
