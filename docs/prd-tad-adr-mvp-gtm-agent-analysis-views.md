@@ -16,7 +16,7 @@ or empty sections. A plan for such an agent should set those requirements before
 
 ## TAD
 
-The existing `build-prd-agentic` profile gains one section of planning criteria. The catalog records
+The agent section of the `build-prd` skill holds these planning criteria. The catalog records
 its new size and digest. A manual case in `evals/build-prd-cases.md` exercises the section.
 
 ## ADR
@@ -33,4 +33,4 @@ with no runtime module and USD 0 spend.
 
 Publish through the existing protected source refresh. Adoption is unmeasured.
 
-Shared-skill disposition: updated — skills/build-prd-agentic/SKILL.md
+Shared-skill disposition: updated — skills/build-prd/SKILL.md

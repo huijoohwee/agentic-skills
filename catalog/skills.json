@@ -1,6 +1,6 @@
 {
   "schema": "agentic-skills/catalog/v1",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "skills": [
     {
       "id": "accounting-review",
@@ -17,39 +17,11 @@
       "sha256": "fcde44ed77d416bc559b711d4a902f0da9759035f5c7986b3d6bf65152b8200d"
     },
     {
-      "id": "build-prd-agentic",
-      "description": "Add model, tool, evaluation, privacy, and red-team criteria to an agent or LLM application PRD. Use with build-prd-core.",
-      "path": "skills/build-prd-agentic/SKILL.md",
-      "sizeBytes": 2446,
-      "sha256": "c184b96a5923c8d0ad58a1fea2bd1bb67d227df897a27560ebec5d5dd19ded73"
-    },
-    {
-      "id": "build-prd-core",
-      "description": "Create or revise evidence-grounded PRD/TAD/ADR/MVP/GTM plans with explicit owners, acceptance criteria, bounded scope, and unresolved decisions. Pair with one focused build-prd profile when useful.",
-      "path": "skills/build-prd-core/SKILL.md",
-      "sizeBytes": 3399,
-      "sha256": "6c82ff458e30cdd235a4b18cd03d742daad9cba8aad5edd8ba0f5e76b1261aa1"
-    },
-    {
-      "id": "build-prd-hackathon",
-      "description": "Add event eligibility, rubric, deadline, demo, and submission constraints to a hackathon project plan. Use with build-prd-core.",
-      "path": "skills/build-prd-hackathon/SKILL.md",
-      "sizeBytes": 1278,
-      "sha256": "631f51d9586a348e98c3710570d49393afe3cbd6550ea72195d994c2d8905dad"
-    },
-    {
-      "id": "build-prd-platform",
-      "description": "Add API, integration, compatibility, and operator requirements to a platform or developer-product PRD. Use with build-prd-core.",
-      "path": "skills/build-prd-platform/SKILL.md",
-      "sizeBytes": 1110,
-      "sha256": "071b01367466ae004ffa4096750d47e814e78fd7253a3d3b9645e3ede090136d"
-    },
-    {
-      "id": "build-prd-product",
-      "description": "Add product discovery, buyer value, MVP, and adoption criteria to a PRD. Use with build-prd-core for a general product, application, or service.",
-      "path": "skills/build-prd-product/SKILL.md",
-      "sizeBytes": 1239,
-      "sha256": "ad928ec5eb745a0dcf830b825e7cb070fa7d911231482eafdba0a8cd5e265494"
+      "id": "build-prd",
+      "description": "Create or revise evidence-grounded PRD/TAD/ADR/MVP/GTM plans with owners, acceptance criteria, bounded scope and open decisions. Includes criteria for products, platforms and APIs, agent or LLM applications, and hackathon projects.",
+      "path": "skills/build-prd/SKILL.md",
+      "sizeBytes": 7629,
+      "sha256": "1bd048b21e1ff3a503e1558ac4749388f011232cb12ebe4e2e06db7f6f1bda76"
     },
     {
       "id": "ci-economy",
