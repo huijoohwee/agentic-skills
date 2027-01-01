@@ -2,7 +2,7 @@
 doc_type: "PRD-TAD-ADR-MVP-GTM"
 title: "Choose portable guidance by task"
 continuity_id: "PORTABLE-SKILL-SELECTION-001"
-version: "0.3.0"
+version: "0.4.0"
 owner: "agentic-skills"
 load_policy: "on-demand"
 ---
@@ -14,6 +14,8 @@ load_policy: "on-demand"
 A person selecting a procedure needs to know why it fits, whether the local copy is
 available and what access would still be needed. A role can depend on several procedures.
 The user must be able to decline a suggestion and continue with available resources.
+Report listing, local verification, host enablement and authorization separately.
+A missing prerequisite should leave a useful offline option.
 
 A person who finds this repository also expects to add it to Claude as a plugin marketplace.
 Claude refused it because `.claude-plugin/marketplace.json` was missing. Uploading the repository
@@ -44,6 +46,10 @@ that agent out.
 Run source validation and the catalog tests. Reject missing, duplicate, empty and excessive
 role links. Check the case where a review role names a known skill but the host lacks a
 verified copy. The result should explain the gap and leave other instructions unloaded.
+Exercise a listed skill with a stale digest, a verified skill with no host binding and an
+enabled skill without authorization. Under a zero-cost policy, test unknown capacity,
+missing provider denial at quota and an absent hard cap. Each case must identify the
+missing evidence and preserve an offline alternative without dispatch.
 Add the marketplace to Claude, install the plugin and confirm that it lists only the catalog skills.
 
 ## GTM
@@ -51,4 +57,4 @@ Add the marketplace to Claude, install the plugin and confirm that it lists only
 Publish through the existing protected source refresh. Verify downstream pins separately.
 Measure successful selections and unresolved prerequisites before claiming adoption.
 
-Shared-skill disposition: no-change — this increment adds a plugin manifest and changes no skill text.
+Shared-skill disposition: enhance `skill-selection` through its existing source and digest.
