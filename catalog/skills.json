@@ -53,10 +53,10 @@
     },
     {
       "id": "presentation",
-      "description": "Write, fill, export and check slide decks from Markdown or a finished PowerPoint template, with native charts, tables, media, notes, comments, transitions and click steps. Use for pitch decks, board packs and briefings.",
+      "description": "Write, open, edit, fill, export and check slide decks from Markdown or a PowerPoint file, with native charts, tables, media, notes, comments, transitions and click steps. Use for pitch decks, board packs and briefings.",
       "path": "skills/presentation/SKILL.md",
-      "sizeBytes": 4449,
-      "sha256": "125d92260667d6b0db935d1aae4ba3260e8436ccd8b48a2abaab7b34dd13fdfe"
+      "sizeBytes": 5312,
+      "sha256": "40c8c1a1c99606cedf53763a8434fe8418e18ba7684126831cdabd9646c4a2b1"
     },
     {
       "id": "skill-selection",
