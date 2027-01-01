@@ -18,10 +18,10 @@
     },
     {
       "id": "build-prd",
-      "description": "Create or revise evidence-grounded PRD/TAD/ADR/MVP/GTM plans with owners, acceptance criteria, bounded scope and open decisions. Includes criteria for products, platforms and APIs, agent or LLM applications, and hackathon projects.",
+      "description": "Create or revise evidence-grounded PRD/TAD/ADR/MVP/GTM plans with owners, acceptance criteria, bounded scope and open decisions. Includes criteria for products and buyer value, platforms and APIs, agent or LLM applications, and hackathon projects.",
       "path": "skills/build-prd/SKILL.md",
-      "sizeBytes": 7629,
-      "sha256": "1bd048b21e1ff3a503e1558ac4749388f011232cb12ebe4e2e06db7f6f1bda76"
+      "sizeBytes": 7645,
+      "sha256": "7e4c3996a130e74b67411fd231c61e117807f43d1ed3fcd42c3fdb7ca02a082d"
     },
     {
       "id": "ci-economy",

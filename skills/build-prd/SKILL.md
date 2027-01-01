@@ -1,6 +1,6 @@
 ---
 name: "build-prd"
-description: "Create or revise evidence-grounded PRD/TAD/ADR/MVP/GTM plans with owners, acceptance criteria, bounded scope and open decisions. Includes criteria for products, platforms and APIs, agent or LLM applications, and hackathon projects."
+description: "Create or revise evidence-grounded PRD/TAD/ADR/MVP/GTM plans with owners, acceptance criteria, bounded scope and open decisions. Includes criteria for products and buyer value, platforms and APIs, agent or LLM applications, and hackathon projects."
 ---
 
 # Build a PRD
