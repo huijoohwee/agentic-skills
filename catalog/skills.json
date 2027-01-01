@@ -1,6 +1,6 @@
 {
   "schema": "agentic-skills/catalog/v1",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "skills": [
     {
       "id": "accounting-review",
@@ -76,8 +76,8 @@
       "id": "skill-selection",
       "description": "Find and compare portable skills by task, inspect role dependencies and access needs, and explain a safe choice before loading instructions.",
       "path": "skills/skill-selection/SKILL.md",
-      "sizeBytes": 2240,
-      "sha256": "3c94c4abc9c0efd62f96cbfab80817bba84aa2692e5d6231d68b086f28b22b42"
+      "sizeBytes": 2644,
+      "sha256": "0ddbabf65de3d5894c03991cf859d94261bc493b5f0e8f037bed2b2fed70a084"
     },
     {
       "id": "web-app",

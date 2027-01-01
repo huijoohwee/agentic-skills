@@ -133,3 +133,21 @@ test('requires every local reference to exist and rejects undeclared skill files
   assert.throws(() => validateCatalog(root), error =>
     error instanceof CatalogValidationError && error.issues.some(issue => issue.includes('undeclared file')));
 });
+
+test('selection remains portable and a locally verified body grants no access', () => {
+  const root = new URL('../', import.meta.url);
+  const { skills } = JSON.parse(readFileSync(new URL('catalog/skills.json', root)));
+  const matches = skills.filter(entry => entry.id === 'skill-selection');
+  assert.equal(matches.length, 1);
+  const [entry] = matches;
+  const source = readFileSync(new URL(entry.path, root), 'utf8');
+  assert.equal(Buffer.byteLength(source), entry.sizeBytes);
+  assert.equal(digest(source), entry.sha256);
+  assert.match(source, /revision and content digest/);
+  assert.match(source, /grants no permissions/);
+  assert.match(source, /listing, local verification, host enablement and authorization/);
+  assert.match(source, /zero spending cap, denial at quota and\s+enough remaining capacity/);
+  assert.match(source, /offline\s+step without contacting the provider/);
+  assert.match(source, /what can still be done locally/);
+  assert.doesNotMatch(source, /https?:|cloudflare|wrangler|[A-Z_]+_TOKEN/iu);
+});

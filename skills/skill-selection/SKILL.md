@@ -30,6 +30,11 @@ procedure from any action that would change data or contact another party.
 - Keep the shortlist to metadata. For an explicit selection, have the host verify the pinned
   revision and content digest before reading the selected instructions. Leave every other body
   unloaded unless separately selected.
+- Report listing, local verification, host enablement and authorization separately. A stale
+  digest blocks loading. A missing host binding or permission blocks the affected action.
+- When spending is forbidden, require evidence of a zero spending cap, denial at quota and
+  enough remaining capacity. If any evidence is missing, name the gap and offer an offline
+  step without contacting the provider.
 
 ## Report the decision
 
