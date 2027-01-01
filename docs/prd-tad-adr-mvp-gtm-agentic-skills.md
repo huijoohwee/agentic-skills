@@ -1,9 +1,9 @@
 ---
 title: "Protected source closeout and shared skill refresh"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.3.6"
-revision: "0.3.6"
-date: "2026-12-31"
+version: "0.3.7"
+revision: "0.3.7"
+date: "2027-01-01"
 lang: "en"
 frontmatter_contract: "required"
 continuity_id: "AGENTIC-SKILLS-ADLC-CLOSEOUT-001"
@@ -14,11 +14,11 @@ local_rung: "spec-complete"
 delivered_rung: "undocumented"
 load_policy: "on-demand"
 assumption_ids: ["A01", "A02", "A03"]
-prd_revision: "0.3.6"
-tad_revision: "0.3.6"
-adr_revision: "0.3.6"
-mvp_revision: "0.3.6"
-gtm_revision: "0.3.6"
+prd_revision: "0.3.7"
+tad_revision: "0.3.7"
+adr_revision: "0.3.7"
+mvp_revision: "0.3.7"
+gtm_revision: "0.3.7"
 ---
 
 # Protected source closeout and shared skill refresh
@@ -40,19 +40,25 @@ protected workflow. Measure both from END invocation.
 
 ### Current candidate scope
 
-This increment adds one portable skill, [ci-economy](../skills/ci-economy/SKILL.md): how to find why CI is slow,
-unreliable or costly from its own runs, repair one cause and prove that no test was lost.
+This increment merges five PRD skills into one, [build-prd](../skills/build-prd/SKILL.md), and makes the refresh
+job close the Gateway pull requests it replaces.
 
-- **Pain.** Agents guessed at CI fixes. In `agentic-os` a cache would have saved one second of a five-minute wait,
-  while one test step took 94% of it. Changes there needed up to 16 rounds, because each run hid the next failure.
-- **Owner split.** `agentic-os` owns the measuring command, the test selection and their evidence. Each repository owns
-  its workflows and its fixes. This repository owns only the short procedure, which names no provider or product.
-- **Acceptance.** The catalog and marketplace checks pass, and each case in
-  [CI economy cases](../evals/ci-economy-cases.md) has one expected disposition.
-- **Order.** This change merges before the `agentic-os` lane whose plan names the skill, because END checks the named
-  file on protected `main`.
+- **Pain.** The `build-prd-core` skill could not be used well alone and four profiles could not be used without it, so
+  every PRD needed two loads and a host had to choose between five entries. Each Skills change also opened a new
+  Gateway pull request and left the earlier ones open; four were waiting on 2027-01-01 with nothing left to merge.
+- **Change.** One 7.6 KB skill holds the shared method and a section for each kind of project, and keeps every
+  criterion. The catalog goes from 12 skills to 10, and to 8 once the two files `agentic-os` still requires are removed. The refresh job closes open refresh pull requests whose Skills
+  revision is an ancestor of the current one, and keeps their branches.
+- **Owner split.** This repository owns the skill and the refresh job. `agentic-os` requires `build-prd-core` and
+  `build-prd-product` and may only copy a skill that is on this repository's protected `main`.
+- **Order.** This change adds `build-prd` and keeps those two files. `agentic-os` then pins `build-prd`. A last change
+  here removes the two files and moves the owner check to that `agentic-os` revision.
+- **Acceptance.** The catalog and marketplace checks pass, each case in
+  [Build PRD cases](../evals/build-prd-cases.md) names one skill and section, and a test shows that only older refresh
+  pull requests from this repository's owner are closed.
+- **Rollback.** Revert the source change; the next refresh restores the earlier entries.
 
-Shared-skill disposition: updated — agentic-skills/skills/ci-economy/SKILL.md
+Shared-skill disposition: updated — agentic-skills/skills/build-prd/SKILL.md
 
 | Pain-point field | Record |
 |---|---|

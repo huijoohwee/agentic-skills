@@ -152,3 +152,32 @@ test('checks out the portable catalogs that Gateway verifies beside the listed e
   assert.deepEqual(listed('agentic-skills'), ['catalog/skills.json', 'catalog/agents.json', 'skills/one/SKILL.md']);
   assert.deepEqual(listed('other'), ['doc.md']);
 });
+
+test('closes only open refresh pull requests for older Skills revisions', t => {
+  const workspace = mkdtempSync(join(tmpdir(), 'gateway-superseded-'));
+  t.after(() => rmSync(workspace, { recursive: true, force: true }));
+  git(workspace, 'init', '--quiet', '--initial-branch=main');
+  const older = commit(workspace, 'older', { 'catalog/skills.json': '1' });
+  const current = commit(workspace, 'current', { 'catalog/skills.json': '2' });
+  const newer = commit(workspace, 'newer', { 'catalog/skills.json': '3' });
+  const temp = join(workspace, 'temp'), bin = join(workspace, 'bin'), calls = join(workspace, 'calls.txt');
+  const open = (number, headRefName, login = 'huijoohwee') => ({ number, headRefName, headRepositoryOwner: { login } });
+  const refresh = revision => `automation/agentic-skills-${revision.slice(0, 12)}`;
+  write(workspace, { 'temp/keep': '', 'open.json': JSON.stringify([open(1, refresh(older)), open(2, refresh(current)),
+    open(3, refresh(newer)), open(4, refresh('f'.repeat(40))), open(5, 'agent/device/feature'), open(6, refresh(older), 'someone')]) });
+  write(bin, { gh: `#!/usr/bin/env bash
+[[ "$2" == list ]] && { cat "${workspace}/open.json"; exit 0; }
+echo "$2 $3" >> "${calls}"
+exit 1
+` });
+  execFileSync('chmod', ['+x', join(bin, 'gh')]);
+  const run = GH_TOKEN => runStep('Close superseded Gateway refresh pull requests', workspace, {
+    PATH: `${bin}:${env.PATH}`, RUNNER_TEMP: temp, GH_TOKEN, SKILL_SOURCE_REVISION: current });
+
+  assert.match(run('').stdout, /^::notice::No refresh credential/mu);
+  assert.equal(existsSync(calls), false);
+  const result = run('test');
+  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+  assert.equal(readFileSync(calls, 'utf8'), 'close 1\n');
+  assert.match(result.stdout, /^::warning::Could not close superseded Gateway PR 1$/mu);
+});

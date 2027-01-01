@@ -80,17 +80,18 @@ This repository publishes no runtime package, command handler, or service.
 After `check` and `test` pass on a push to protected `main`, the refresh job compares the protected
 skill and agent catalogs and files with the revision pinned by Gateway. When they differ, it rebuilds
 Gateway's reference projections and opens a reviewable Gateway PR containing every catalog skill
-and agent definition. It does not merge or deploy. The job fails clearly when its credential is missing; add the
+and agent definition. It does not merge or deploy. It then closes open refresh PRs for
+older Skills revisions, because each refresh contains the whole catalog; their branches remain. The job fails clearly when its credential is missing; add the
 `AGENTIC_GATEWAY_REFRESH_TOKEN` repository secret as a fine-grained token scoped only to
 `huijoohwee/agentic-gateway` with `Contents: write` and `Pull requests: write` permissions.
 
-## Portable PRD skill family
+## Portable PRD skill
 
-The `build-prd-*` skills share a core procedure and provide focused product, hackathon,
-platform/API, and agent/LLM profiles. Load `build-prd-core` with only the profile needed for the
-current plan. Profiles add domain criteria and do not duplicate the core. Host repositories own
-profile discovery and invocation; this catalog does not imply a consumer pin, automatic loading, or
-integration.
+`build-prd` holds one planning method and a short section for products, platforms and APIs, agent or
+LLM applications, and hackathon projects. A host loads one file and applies only the sections that
+fit. It replaces `build-prd-platform`, `-agentic` and `-hackathon`. `build-prd-core` and `-product` remain
+unchanged until `agentic-os` moves its pins to `build-prd`; then they are removed. Use `build-prd` for new work. Host repositories own discovery
+and invocation.
 
 [`evals/build-prd-cases.md`](./evals/build-prd-cases.md) provides manual behavior cases. They do not
 measure model quality, user demand, or release readiness.

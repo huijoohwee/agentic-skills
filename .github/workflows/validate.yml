@@ -341,3 +341,28 @@ jobs:
           created_url="$(gh pr create --repo huijoohwee/agentic-gateway --base main --head "$branch" \
             --title "chore: refresh portable skills ($SKILL_SOURCE_REVISION)" --body-file "$body")"
           verify_pr "$created_url" Created
+      - name: Close superseded Gateway refresh pull requests
+        env:
+          GH_TOKEN: ${{ secrets.AGENTIC_GATEWAY_REFRESH_TOKEN }}
+          SKILL_SOURCE_REVISION: ${{ steps.pin.outputs.source_revision }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo '::notice::No refresh credential; superseded Gateway PRs were not checked'
+            exit 0
+          fi
+          # Each refresh holds the whole catalog, so one for an ancestor revision has nothing left to merge.
+          gh pr list --repo huijoohwee/agentic-gateway --base main --state open --limit 100 \
+            --json number,headRefName,headRepositoryOwner > "$RUNNER_TEMP/gateway-open-prs.json"
+          jq -r '.[] | select(.headRepositoryOwner.login == "huijoohwee")
+            | select(.headRefName | test("^automation/agentic-skills-[0-9a-f]{12}$"))
+            | "\(.number) \(.headRefName)"' "$RUNNER_TEMP/gateway-open-prs.json" > "$RUNNER_TEMP/gateway-refresh-prs.txt"
+          while read -r number branch; do
+            revision="$(git rev-parse --verify --quiet "${branch##*-}^{commit}")" || continue
+            [[ "$revision" != "$SKILL_SOURCE_REVISION" ]] || continue
+            git merge-base --is-ancestor "$revision" "$SKILL_SOURCE_REVISION" || continue
+            gh pr close "$number" --repo huijoohwee/agentic-gateway \
+              --comment "Superseded by Skills revision $SKILL_SOURCE_REVISION, which Gateway already pins or has a newer refresh PR for." \
+              || echo "::warning::Could not close superseded Gateway PR $number"
+          done < "$RUNNER_TEMP/gateway-refresh-prs.txt"
