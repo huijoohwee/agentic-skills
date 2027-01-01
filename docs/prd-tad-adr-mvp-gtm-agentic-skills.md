@@ -1,8 +1,8 @@
 ---
 title: "Protected source closeout and shared skill refresh"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.3.7"
-revision: "0.3.7"
+version: "0.3.8"
+revision: "0.3.8"
 date: "2027-01-01"
 lang: "en"
 frontmatter_contract: "required"
@@ -14,11 +14,11 @@ local_rung: "spec-complete"
 delivered_rung: "undocumented"
 load_policy: "on-demand"
 assumption_ids: ["A01", "A02", "A03"]
-prd_revision: "0.3.7"
-tad_revision: "0.3.7"
-adr_revision: "0.3.7"
-mvp_revision: "0.3.7"
-gtm_revision: "0.3.7"
+prd_revision: "0.3.8"
+tad_revision: "0.3.8"
+adr_revision: "0.3.8"
+mvp_revision: "0.3.8"
+gtm_revision: "0.3.8"
 ---
 
 # Protected source closeout and shared skill refresh
@@ -47,12 +47,12 @@ job close the Gateway pull requests it replaces.
   every PRD needed two loads and a host had to choose between five entries. Each Skills change also opened a new
   Gateway pull request and left the earlier ones open; four were waiting on 2027-01-01 with nothing left to merge.
 - **Change.** One 7.6 KB skill holds the shared method and a section for each kind of project, and keeps every
-  criterion. The catalog goes from 12 skills to 10, and to 8 once the two files `agentic-os` still requires are removed. The refresh job closes open refresh pull requests whose Skills
+  criterion. The catalog goes from 12 skills to 8. The refresh job closes open refresh pull requests whose Skills
   revision is an ancestor of the current one, and keeps their branches.
-- **Owner split.** This repository owns the skill and the refresh job. `agentic-os` requires `build-prd-core` and
-  `build-prd-product` and may only copy a skill that is on this repository's protected `main`.
-- **Order.** This change adds `build-prd` and keeps those two files. `agentic-os` then pins `build-prd`. A last change
-  here removes the two files and moves the owner check to that `agentic-os` revision.
+- **Owner split.** This repository owns the skill and the refresh job. `agentic-os` pins `build-prd` and no longer
+  requires `build-prd-core` or `build-prd-product`.
+- **Order.** `build-prd` was added first and `agentic-os` moved to it. This change removes the two old files and moves
+  the owner check to that `agentic-os` revision.
 - **Acceptance.** The catalog and marketplace checks pass, each case in
   [Build PRD cases](../evals/build-prd-cases.md) names one skill and section, and a test shows that only older refresh
   pull requests from this repository's owner are closed.
