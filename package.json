@@ -20,6 +20,6 @@
     "pretest": "node node_modules/agentic-os/bin/installed-dependencies.mjs"
   },
   "devDependencies": {
-    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/ed9c00c9f769eb6eca09ec47bcbcb583df1d7460"
+    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/a76dd321a221babaec6a4f62dce3eca89f4b7b1d"
   }
 }
